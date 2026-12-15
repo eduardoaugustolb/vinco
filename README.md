@@ -43,6 +43,6 @@ See the guides for [desktop prerequisites](docs/building-desktop-client-app.md),
 
 ## Credits and licenses
 
-Vinco is an independent fork of [AFFiNE](https://github.com/toeverything/AFFiNE). The core editor, BlockSuite, and much of the application come from TOEVERYTHING PTE. LTD. and the [AFFiNE contributors](https://github.com/toeverything/AFFiNE/graphs/contributors).
+Vinco is an independent project based on [AFFiNE](https://github.com/toeverything/AFFiNE). The core editor, BlockSuite, and much of the application come from TOEVERYTHING PTE. LTD. and the [AFFiNE contributors](https://github.com/toeverything/AFFiNE/graphs/contributors).
 
 See [LICENSE](LICENSE), [LICENSE-MIT](LICENSE-MIT), and the [server license](packages/backend/server/LICENSE) for the applicable terms and copyright notices.

@@ -43,6 +43,6 @@ Veja os guias de [compilação do desktop](docs/pt-BR/building-desktop-client-ap
 
 ## Créditos e licenças
 
-Vinco é um fork independente do [AFFiNE](https://github.com/toeverything/AFFiNE). O editor, o BlockSuite e grande parte do aplicativo vêm da TOEVERYTHING PTE. LTD. e dos [contribuidores do AFFiNE](https://github.com/toeverything/AFFiNE/graphs/contributors).
+Vinco é um projeto independente baseado no [AFFiNE](https://github.com/toeverything/AFFiNE). O editor, o BlockSuite e grande parte do aplicativo vêm da TOEVERYTHING PTE. LTD. e dos [contribuidores do AFFiNE](https://github.com/toeverything/AFFiNE/graphs/contributors).
 
 Consulte [LICENSE](LICENSE), [LICENSE-MIT](LICENSE-MIT) e a [licença do servidor](packages/backend/server/LICENSE).
