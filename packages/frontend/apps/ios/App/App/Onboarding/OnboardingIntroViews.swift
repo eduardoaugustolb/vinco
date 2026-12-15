@@ -23,7 +23,7 @@ struct IntroPage: View {
       VStack(spacing: 16) {
         VStack(spacing: 6) {
           titleView
-          Text("Write, organize, and connect ideas with docs, whiteboards, and AI.")
+          Text("A place to write, sketch, and connect ideas.")
             .font(.system(size: 17, weight: .medium))
             .foregroundStyle(AffineColors.textSecondary.color)
             .multilineTextAlignment(.center)
@@ -40,15 +40,19 @@ struct IntroPage: View {
   }
 
   private var titleView: some View {
-    (
-      Text("Everything,")
-        .foregroundColor(AffineColors.buttonPrimary.color)
-        .italic()
-      + Text(" in One\nWorkspace")
-        .foregroundColor(AffineColors.textPrimary.color)
-    )
-    .font(.system(size: 31, weight: .bold))
-    .multilineTextAlignment(.center)
+    HStack(spacing: 0) {
+      Image("Splash")
+        .resizable()
+        .scaledToFit()
+      Image("Wordmark")
+        .resizable()
+        .renderingMode(.template)
+        .scaledToFit()
+        .foregroundStyle(AffineColors.textPrimary.color)
+    }
+    .frame(width: 204, height: 60)
+    .accessibilityElement(children: .ignore)
+    .accessibilityLabel("Vinco")
   }
 }
 

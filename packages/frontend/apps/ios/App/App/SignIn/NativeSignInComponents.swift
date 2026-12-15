@@ -1,3 +1,4 @@
+import AffineResources
 import SwiftUI
 
 struct LoginDotOverlay: View {
@@ -169,7 +170,7 @@ struct PrimaryNativeSignInButton: View {
       .foregroundStyle(.white)
       .frame(maxWidth: .infinity)
       .frame(height: palette.emailButtonHeight)
-      .background(isEnabled && (!isDisabled || isLoading) ? palette.accent : palette.primaryDisabledBackground)
+      .background(isEnabled && (!isDisabled || isLoading) ? AffineColors.buttonPrimary.color : palette.primaryDisabledBackground)
       .clipShape(RoundedRectangle(cornerRadius: palette.emailButtonCornerRadius, style: .continuous))
     }
     .buttonStyle(.plain)

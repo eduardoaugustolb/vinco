@@ -195,7 +195,7 @@ export const SignInStep = ({
             loading={isMutating}
             disabled={isMutating}
             suffix={<ArrowRightBigIcon />}
-            suffixStyle={{ width: 20, height: 20, color: cssVar('blue') }}
+            suffixStyle={{ width: 20, height: 20, color: cssVar('primaryColor') }}
           >
             {t['com.affine.auth.sign.email.continue']()}
           </Button>

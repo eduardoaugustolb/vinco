@@ -1,10 +1,10 @@
 import { Button } from '@affine/component';
+import { VincoMark } from '@affine/component/brand';
 import clsx from 'clsx';
 import { debounce } from 'lodash-es';
 import type { CSSProperties } from 'react';
 import { useCallback, useEffect, useRef, useState } from 'react';
 
-import Logo from '../assets/logo';
 import { OnboardingBlock } from '../switch-widgets/block';
 import { EdgelessSwitchButtons } from '../switch-widgets/switch';
 import { ToolbarSVG } from '../switch-widgets/toolbar';
@@ -253,14 +253,13 @@ export const EdgelessSwitch = ({
             className={styles.wellDoneEnterAnim}
             onDoubleClick={() => setMode('edgeless')}
           >
-            <Logo />
+            <VincoMark width={120} height={120} />
           </div>
           <h1 className={clsx(styles.wellDoneTitle, styles.wellDoneEnterAnim)}>
-            Well Done !
+            Welcome to Vinco
           </h1>
           <p className={clsx(styles.wellDoneContent, styles.wellDoneEnterAnim)}>
-            You have the flexibility to switch between Page and Edgeless
-            <br /> Mode at any point during content creation.
+            Switch between Page and Edgeless at any time.
           </p>
           <Button
             className={styles.wellDoneEnterAnim}

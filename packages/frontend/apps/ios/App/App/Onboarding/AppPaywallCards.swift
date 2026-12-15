@@ -65,7 +65,7 @@ private struct AppPaywallFeatureRow: View {
     HStack(alignment: .top, spacing: 10) {
       Image(systemName: "checkmark.circle.fill")
         .font(.system(size: fontSize, weight: .semibold))
-        .foregroundStyle(AffineColors.buttonPrimary.color)
+        .foregroundStyle(AffineColors.iconActivated.color)
         .padding(.top, 1)
 
       Text(LocalizedStringKey(text))

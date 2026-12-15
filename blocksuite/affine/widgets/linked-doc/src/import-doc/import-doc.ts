@@ -193,7 +193,7 @@ export class ImportDoc extends WithDisposable(LitElement) {
           <div>Import</div>
         </header>
         <div>
-          AFFiNE will gradually support more file formats for import.
+          Choose a format to import into Vinco.
           <a href="https://affine.pro/redirect/discord" target="_blank"
             >Provide feedback.</a
           >

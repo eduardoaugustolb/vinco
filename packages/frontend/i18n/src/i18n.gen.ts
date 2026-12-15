@@ -438,7 +438,7 @@ export function useAFFiNEI18N(): {
       */
     Select(): string;
     /**
-      * `Sign in to AFFiNE`
+      * `Sign in to Vinco`
       */
     ["Sign in"](): string;
     /**
@@ -446,7 +446,7 @@ export function useAFFiNEI18N(): {
       */
     ["Sign in and Enable"](): string;
     /**
-      * `Sign out of AFFiNE`
+      * `Sign out of Vinco`
       */
     ["Sign out"](): string;
     /**
@@ -666,7 +666,7 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.aboutAFFiNE.checkUpdate.subtitle.error"](): string;
     /**
-      * `You've got the latest version of AFFiNE.`
+      * `You've got the latest version of Vinco.`
       */
     ["com.affine.aboutAFFiNE.checkUpdate.subtitle.latest"](): string;
     /**
@@ -696,7 +696,7 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.aboutAFFiNE.contact.title"](): string;
     /**
-      * `Official website`
+      * `AFFiNE website`
       */
     ["com.affine.aboutAFFiNE.contact.website"](): string;
     /**
@@ -712,11 +712,11 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.aboutAFFiNE.legal.tos"](): string;
     /**
-      * `Information about AFFiNE`
+      * `Vinco is an independent app based on AFFiNE.`
       */
     ["com.affine.aboutAFFiNE.subtitle"](): string;
     /**
-      * `About AFFiNE`
+      * `About Vinco`
       */
     ["com.affine.aboutAFFiNE.title"](): string;
     /**
@@ -752,15 +752,15 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.ai-onboarding.general.1.description"](): string;
     /**
-      * `Meet AFFiNE AI`
+      * `Meet Vinco AI`
       */
     ["com.affine.ai-onboarding.general.1.title"](): string;
     /**
-      * `Answer questions, draft docs, visualize ideas - AFFiNE AI can save you time at every possible step. Powered by GPT's most powerful model.`
+      * `Ask Vinco AI a question, draft a document or sketch an idea.`
       */
     ["com.affine.ai-onboarding.general.2.description"](): string;
     /**
-      * `Chat with AFFiNE AI`
+      * `Chat with Vinco AI`
       */
     ["com.affine.ai-onboarding.general.2.title"](): string;
     /**
@@ -768,7 +768,7 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.ai-onboarding.general.3.description"](): string;
     /**
-      * `Edit inline with AFFiNE AI`
+      * `Edit inline with Vinco AI`
       */
     ["com.affine.ai-onboarding.general.3.title"](): string;
     /**
@@ -780,7 +780,7 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.ai-onboarding.general.4.title"](): string;
     /**
-      * `AFFiNE AI is ready`
+      * `Vinco AI is ready`
       */
     ["com.affine.ai-onboarding.general.5.title"](): string;
     /**
@@ -824,7 +824,7 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.ai-onboarding.local.message"](): string;
     /**
-      * `Meet AFFiNE AI`
+      * `Meet Vinco AI`
       */
     ["com.affine.ai-onboarding.local.title"](): string;
     /**
@@ -832,7 +832,7 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.ai-scroll-tip.tag"](): string;
     /**
-      * `Meet AFFiNE AI`
+      * `Meet Vinco AI`
       */
     ["com.affine.ai-scroll-tip.title"](): string;
     /**
@@ -864,11 +864,11 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.ai.template-insert.failed"](): string;
     /**
-      * `AFFiNE AI`
+      * `Vinco AI`
       */
     ["com.affine.ai.chat-panel.title"](): string;
     /**
-      * `AFFiNE AI is loading history...`
+      * `Vinco AI is loading history...`
       */
     ["com.affine.ai.chat-panel.loading-history"](): string;
     /**
@@ -1116,7 +1116,7 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.appearanceSettings.color.title"](): string;
     /**
-      * `Edit all AFFiNE theme variables here`
+      * `Edit all Vinco theme variables here`
       */
     ["com.affine.appearanceSettings.customize-theme.description"](): string;
     /**
@@ -1184,7 +1184,7 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.appearanceSettings.sidebar.title"](): string;
     /**
-      * `Customize your AFFiNE appearance`
+      * `Customize your Vinco appearance`
       */
     ["com.affine.appearanceSettings.subtitle"](): string;
     /**
@@ -1196,7 +1196,7 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.appearanceSettings.menubar.toggle"](): string;
     /**
-      * `Display the menubar app in the tray for quick access to AFFiNE or meeting recordings.`
+      * `Display the menubar app in the tray for quick access to Vinco or meeting recordings.`
       */
     ["com.affine.appearanceSettings.menubar.description"](): string;
     /**
@@ -1208,7 +1208,7 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.appearanceSettings.menubar.windowBehavior.openOnLeftClick.toggle"](): string;
     /**
-      * `Open AFFiNE when left‑clicking the tray icon.`
+      * `Open Vinco when left‑clicking the tray icon.`
       */
     ["com.affine.appearanceSettings.menubar.windowBehavior.openOnLeftClick.description"](): string;
     /**
@@ -1216,7 +1216,7 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.appearanceSettings.menubar.windowBehavior.minimizeToTray.toggle"](): string;
     /**
-      * `Minimize AFFiNE to the system tray.`
+      * `Minimize Vinco to the system tray.`
       */
     ["com.affine.appearanceSettings.menubar.windowBehavior.minimizeToTray.description"](): string;
     /**
@@ -1224,7 +1224,7 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.appearanceSettings.menubar.windowBehavior.closeToTray.toggle"](): string;
     /**
-      * `Close AFFiNE to the system tray.`
+      * `Close Vinco to the system tray.`
       */
     ["com.affine.appearanceSettings.menubar.windowBehavior.closeToTray.description"](): string;
     /**
@@ -1232,7 +1232,7 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.appearanceSettings.menubar.windowBehavior.startMinimized.toggle"](): string;
     /**
-      * `Start AFFiNE minimized to the system tray.`
+      * `Start Vinco minimized to the system tray.`
       */
     ["com.affine.appearanceSettings.menubar.windowBehavior.startMinimized.description"](): string;
     /**
@@ -1290,11 +1290,11 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.auth.later"](): string;
     /**
-      * `Open AFFiNE`
+      * `Open Vinco`
       */
     ["com.affine.auth.open.affine"](): string;
     /**
-      * `Download app`
+      * `Download Vinco`
       */
     ["com.affine.auth.open.affine.download-app"](): string;
     /**
@@ -1322,7 +1322,7 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.auth.open.affine.doc.edit-settings"](): string;
     /**
-      * `Requires AFFiNE desktop app version 0.18 or later.`
+      * `Requires Vinco desktop app version 0.18 or later.`
       */
     ["com.affine.auth.open.affine.doc.footer-text"](): string;
     /**
@@ -1333,7 +1333,7 @@ export function useAFFiNEI18N(): {
         max: string;
     }>): string;
     /**
-      * `Welcome to AFFiNE, you're almost there!`
+      * `Welcome to Vinco, you're almost there!`
       */
     ["com.affine.auth.page.sent.email.title"](): string;
     /**
@@ -1520,7 +1520,7 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.auth.sign.email.placeholder"](): string;
     /**
-      * `Sign in to AFFiNE`
+      * `Sign in to Vinco`
       */
     ["com.affine.auth.sign.in"](): string;
     /**
@@ -1560,7 +1560,7 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.auth.sign.up.sent.email.subtitle"](): string;
     /**
-      * `The app will automatically open or redirect to the web version. If you encounter any issues, you can also click the button below to manually open the AFFiNE app.`
+      * `The app will automatically open or redirect to the web version. If you encounter any issues, you can also click the button below to manually open the Vinco app.`
       */
     ["com.affine.auth.sign.up.success.subtitle"](): string;
     /**
@@ -1568,7 +1568,7 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.auth.sign.up.success.title"](): string;
     /**
-      * `You have successfully signed in. The app will automatically open or redirect to the web version. if you encounter any issues, you can also click the button below to  manually open the AFFiNE app.`
+      * `You have successfully signed in. The app will automatically open or redirect to the web version. if you encounter any issues, you can also click the button below to  manually open the Vinco app.`
       */
     ["com.affine.auth.signed.success.subtitle"](): string;
     /**
@@ -1580,7 +1580,7 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.auth.toast.message.failed"](): string;
     /**
-      * `You have signed in to AFFiNE.`
+      * `You have signed in to Vinco.`
       */
     ["com.affine.auth.toast.message.signed-in"](): string;
     /**
@@ -2282,7 +2282,7 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.error.refetch"](): string;
     /**
-      * `Reload AFFiNE`
+      * `Reload Vinco`
       */
     ["com.affine.error.reload"](): string;
     /**
@@ -2632,7 +2632,7 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.import.bear"](): string;
     /**
-      * `Import your Bear note backup. Tags will be converted to AFFiNE tags and folders.`
+      * `Import your Bear note backup. Tags will be converted to Vinco tags and folders.`
       */
     ["com.affine.import.bear.tooltip"](): string;
     /**
@@ -2684,7 +2684,7 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.import.onenote.tooltip"](): string;
     /**
-      * `This format importer is available in the AFFiNE desktop app.`
+      * `This format importer is available in the Vinco desktop app.`
       */
     ["com.affine.import.onenote.desktop-only"](): string;
     /**
@@ -2732,7 +2732,7 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.import.status.importing.title"](): string;
     /**
-      * `Your document has been imported successfully, thank you for choosing AFFiNE. Any questions please feel free to feedback to us`
+      * `Document imported successfully.`
       */
     ["com.affine.import.status.success.message"](): string;
     /**
@@ -3132,11 +3132,11 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.mobile.setting.support.invite"](): string;
     /**
-      * `Check out AFFiNE for notes, whiteboards, docs, and AI.`
+      * `Check out Vinco for notes, whiteboards, docs, and AI.`
       */
     ["com.affine.mobile.setting.support.invite-message"](): string;
     /**
-      * `Rate AFFiNE`
+      * `Rate Vinco`
       */
     ["com.affine.mobile.setting.support.rate"](): string;
     /**
@@ -3148,7 +3148,7 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.mobile.sign-in.skip.hint"](): string;
     /**
-      * `Start AFFiNE without an account`
+      * `Start Vinco without an account`
       */
     ["com.affine.mobile.sign-in.skip.link"](): string;
     /**
@@ -3270,15 +3270,15 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.other-page.nav.contact-us"](): string;
     /**
-      * `Download app`
+      * `Download Vinco`
       */
     ["com.affine.other-page.nav.download-app"](): string;
     /**
-      * `Official website`
+      * `AFFiNE website`
       */
     ["com.affine.other-page.nav.official-website"](): string;
     /**
-      * `Open AFFiNE`
+      * `Open Vinco`
       */
     ["com.affine.other-page.nav.open-affine"](): string;
     /**
@@ -3506,7 +3506,7 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.page-properties.property.select.tooltips"](): string;
     /**
-      * `Enter a link to websites or AFFiNE docs. Useful for connecting to external resources and referencing internal docs.`
+      * `Enter a link to websites or Vinco docs. Useful for connecting to external resources and referencing internal docs.`
       */
     ["com.affine.page-properties.property.link.tooltips"](): string;
     /**
@@ -4827,7 +4827,7 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.payment.license-success.hint"](): string;
     /**
-      * `Open AFFiNE`
+      * `Open Vinco`
       */
     ["com.affine.payment.license-success.open-affine"](): string;
     /**
@@ -5383,7 +5383,7 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.setting.appearance.links"](): string;
     /**
-      * `Open AFFiNE links`
+      * `Open Vinco links`
       */
     ["com.affine.setting.appearance.open-in-app"](): string;
     /**
@@ -5403,11 +5403,11 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.setting.appearance.open-in-app.open-in-web"](): string;
     /**
-      * `Open AFFiNE links`
+      * `Open Vinco links`
       */
     ["com.affine.setting.appearance.open-in-app.title"](): string;
     /**
-      * `Open this doc in AFFiNE app`
+      * `Open this doc in Vinco app`
       */
     ["com.affine.open-in-app.card.title"](): string;
     /**
@@ -5691,7 +5691,7 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.settings.editorSettings.general"](): string;
     /**
-      * `Enable the powerful AI assistant, AFFiNE AI.`
+      * `Enable the powerful AI assistant, Vinco AI.`
       */
     ["com.affine.settings.editorSettings.general.ai.description"](): string;
     /**
@@ -5719,7 +5719,7 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.settings.editorSettings.general.ai.enable.title"](): string;
     /**
-      * `AFFiNE AI`
+      * `Vinco AI`
       */
     ["com.affine.settings.editorSettings.general.ai.title"](): string;
     /**
@@ -6136,7 +6136,7 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.settings.meetings.record.permission-modal.title"](): string;
     /**
-      * `AFFiNE will generate meeting notes by recording your meetings. Authorization to "Screen & System Audio Recording" is necessary.`
+      * `Vinco will generate meeting notes by recording your meetings. Authorization to "Screen & System Audio Recording" is necessary.`
       */
     ["com.affine.settings.meetings.record.permission-modal.description"](): string;
     /**
@@ -6212,7 +6212,7 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.settings.workspace.byok.storage.local.description"](): string;
     /**
-      * `Available in the AFFiNE desktop app.`
+      * `Available in the Vinco desktop app.`
       */
     ["com.affine.settings.workspace.byok.storage.local.desktop-only"](): string;
     /**
@@ -6340,7 +6340,7 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.settings.workspace.byok.modal.manage-title"](): string;
     /**
-      * `Choose where the key is stored, then select the models AFFiNE may use.`
+      * `Choose where the key is stored, then select the models Vinco may use.`
       */
     ["com.affine.settings.workspace.byok.modal.connect-description"](): string;
     /**
@@ -6947,7 +6947,7 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.settings.workspace.experimental-features.enable-meetings.name"](): string;
     /**
-      * `Meetings allows you to record and transcribe meetings. Don't forget to enable it in AFFiNE settings.`
+      * `Meetings allows you to record and transcribe meetings. Don't forget to enable it in Vinco settings.`
       */
     ["com.affine.settings.workspace.experimental-features.enable-meetings.description"](): string;
     /**
@@ -7309,15 +7309,15 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.settings.workspace.sharing.workspace-sharing.title"](): string;
     /**
-      * `AFFiNE AI`
+      * `Vinco AI`
       */
     ["com.affine.settings.workspace.affine-ai.title"](): string;
     /**
-      * `Allow AFFiNE AI Assistant`
+      * `Allow Vinco AI Assistant`
       */
     ["com.affine.settings.workspace.affine-ai.label"](): string;
     /**
-      * `Allow workspace members to use AFFiNE AI features. This setting doesn't affect billing. Workspace members use AFFiNE AI through their personal accounts.`
+      * `Allow workspace members to use Vinco AI features. This setting doesn't affect billing. Workspace members use Vinco AI through their personal accounts.`
       */
     ["com.affine.settings.workspace.affine-ai.description"](): string;
     /**
@@ -7368,7 +7368,7 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.settings.workspace.indexer-embedding.title"](): string;
     /**
-      * `Manage AFFiNE indexing and AFFiNE AI Embedding for local content processing`
+      * `Manage Vinco indexing and Vinco AI Embedding for local content processing`
       */
     ["com.affine.settings.workspace.indexer-embedding.description"](): string;
     /**
@@ -8053,7 +8053,7 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.upgrade.tips.error"](): string;
     /**
-      * `To ensure compatibility with the updated AFFiNE client, please upgrade your data by clicking the "Upgrade workspace data" button below.`
+      * `To ensure compatibility with the updated Vinco client, please upgrade your data by clicking the "Upgrade workspace data" button below.`
       */
     ["com.affine.upgrade.tips.normal"](): string;
     /**
@@ -8975,7 +8975,7 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.invitation.account-mismatch.switch-account"](): string;
     /**
-      * `Back to AFFiNE`
+      * `Back to Vinco`
       */
     ["com.affine.invitation.account-mismatch.back-to-affine"](): string;
     /**
@@ -9007,11 +9007,11 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.integration.web-clipper.name"](): string;
     /**
-      * `Import web pages to AFFiNE`
+      * `Import web pages to Vinco`
       */
     ["com.affine.integration.web-clipper.desc"](): string;
     /**
-      * `Elevate your AFFiNE experience with diverse add-ons and seamless integrations.`
+      * `Elevate your Vinco experience with diverse add-ons and seamless integrations.`
       */
     ["com.affine.integration.setting.description"](): string;
     /**
@@ -9023,7 +9023,7 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.integration.readwise.name"](): string;
     /**
-      * `Manually import your content to AFFiNE from Readwise`
+      * `Manually import your content to Vinco from Readwise`
       */
     ["com.affine.integration.readwise.desc"](): string;
     /**
@@ -9063,7 +9063,7 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.integration.readwise.disconnect.title"](): string;
     /**
-      * `Once disconnected, content will no longer be imported. Do you want to keep your existing highlights in AFFiNE?`
+      * `Once disconnected, content will no longer be imported. Do you want to keep your existing highlights in Vinco?`
       */
     ["com.affine.integration.readwise.disconnect.desc"](): string;
     /**
@@ -9137,11 +9137,11 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.integration.readwise.setting.caption"](): string;
     /**
-      * `New Readwise highlights will be imported to AFFiNE `
+      * `New Readwise highlights will be imported to Vinco `
       */
     ["com.affine.integration.readwise.setting.sync-new-name"](): string;
     /**
-      * `New highlights in Readwise will be synced to AFFiNE `
+      * `New highlights in Readwise will be synced to Vinco `
       */
     ["com.affine.integration.readwise.setting.sync-new-desc"](): string;
     /**
@@ -9217,7 +9217,7 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.integration.calendar.name"](): string;
     /**
-      * `New events will be scheduled in AFFiNE’s journal`
+      * `New events will be scheduled in Vinco’s journal`
       */
     ["com.affine.integration.calendar.desc"](): string;
     /**
@@ -9361,7 +9361,7 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.integration.calendar.show-events"](): string;
     /**
-      * `Enabling this setting allows you to connect your calendar events to your Journal in AFFiNE`
+      * `Enabling this setting allows you to connect your calendar events to your Journal in Vinco`
       */
     ["com.affine.integration.calendar.show-events-desc"](): string;
     /**
@@ -9389,7 +9389,7 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.integration.mcp-server.name"](): string;
     /**
-      * `Enable other MCP Client to search and read the doc of AFFiNE.`
+      * `Enable other MCP Client to search and read the doc of Vinco.`
       */
     ["com.affine.integration.mcp-server.desc"](): string;
     /**
@@ -9813,7 +9813,7 @@ export function useAFFiNEI18N(): {
       */
     ["com.affine.realtime.connection-error.server"](): string;
     /**
-      * `The server did not respond in time. AFFiNE will keep trying to reconnect.`
+      * `The server did not respond in time. Vinco will keep trying to reconnect.`
       */
     ["com.affine.realtime.connection-error.timeout"](): string;
     /**
@@ -10606,13 +10606,13 @@ export const TypedTrans: {
         a: JSX.Element;
     }>>;
     /**
-      * `Opening <1>AFFiNE</1> app now`
+      * `Opening <1>Vinco</1> app now`
       */
     ["com.affine.auth.open.affine.prompt"]: ComponentType<TypedTransProps<Readonly<{}>, {
         ["1"]: JSX.Element;
     }>>;
     /**
-      * `This doc is now opened in <1>AFFiNE</1> app`
+      * `This doc is now opened in <1>Vinco</1> app`
       */
     ["com.affine.auth.open.affine.open-doc-prompt"]: ComponentType<TypedTransProps<Readonly<{}>, {
         ["1"]: JSX.Element;
@@ -10941,7 +10941,7 @@ export const TypedTrans: {
         strong: JSX.Element;
     }>>;
     /**
-      * `<strong>Where AI meets your meetings - affine your collaboration.</strong>
+      * `<strong>Turn meetings into notes and next steps.</strong>
     <ul><li>Extract Action Items & Key Insights Instantly</li><li>Smart Auto-Capture Starts With Your Meeting</li><li>Seamless Integration Across All Meeting Platforms</li><li>One Unified Space for All Your Meeting's Context</li><li>Your AI Assistant with Every Meeting Context Preserved</li></ul>`
       */
     ["com.affine.settings.meetings.setting.welcome.hints"]: ComponentType<TypedTransProps<Readonly<{}>, {
@@ -10950,7 +10950,7 @@ export const TypedTrans: {
         li: JSX.Element;
     }>>;
     /**
-      * `Utilize the meeting notes and AI summarization features provided by AFFiNE. <1>Discuss more in the community</1>.`
+      * `Utilize the meeting notes and AI summarization features provided by Vinco. <1>Discuss more in the community</1>.`
       */
     ["com.affine.settings.meetings.enable.description"]: ComponentType<TypedTransProps<Readonly<{}>, {
         ["1"]: JSX.Element;
@@ -11195,7 +11195,7 @@ export const TypedTrans: {
         ["3"]: JSX.Element;
     }>>;
     /**
-      * `Import your Readwise highlights to AFFiNE. Please visit Readwise, <br />click <a>"Get Access Token"</a>, and paste the token below.`
+      * `Import your Readwise highlights to Vinco. Please visit Readwise, <br />click <a>"Get Access Token"</a>, and paste the token below.`
       */
     ["com.affine.integration.readwise.connect.desc"]: ComponentType<TypedTransProps<Readonly<{}>, {
         br: JSX.Element;

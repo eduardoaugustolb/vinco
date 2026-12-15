@@ -115,6 +115,7 @@ export const wellDoneEnterAnim = style({
   },
 });
 export const wellDoneTitle = style({
+  fontFamily: 'Georgia, "Times New Roman", serif',
   fontSize: 28,
   lineHeight: '36px',
   fontWeight: '600',

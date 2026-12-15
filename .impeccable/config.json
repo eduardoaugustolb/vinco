@@ -1,0 +1,89 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "packages/frontend/apps/electron/resources/web-static/index.html"
+        ],
+        "createdAt": "2026-12-15T02:07:28.898Z",
+        "reason": "Revisão do rebranding: o CSS compartilhado usa dois recortes circulares no ícone de notificação, ambos geométricos."
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "packages/frontend/apps/electron/resources/web-static/index.html"
+        ],
+        "createdAt": "2026-12-15T02:07:28.910Z",
+        "reason": "Revisão do rebranding: a animação move um gradiente em um pseudo-elemento vazio, sem rolar texto ou conteúdo."
+      },
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "packages/frontend/apps/electron/resources/web-static/shell.html"
+        ],
+        "createdAt": "2026-12-15T02:07:28.921Z",
+        "reason": "Revisão do rebranding: o CSS compartilhado usa dois recortes circulares no ícone de notificação, ambos geométricos."
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "packages/frontend/apps/electron/resources/web-static/shell.html"
+        ],
+        "createdAt": "2026-12-15T02:07:28.932Z",
+        "reason": "Revisão do rebranding: a animação move um gradiente em um pseudo-elemento vazio, sem rolar texto ou conteúdo."
+      },
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "packages/frontend/apps/electron/resources/web-static/popup.html"
+        ],
+        "createdAt": "2026-12-15T02:07:28.945Z",
+        "reason": "Revisão do rebranding: o CSS compartilhado usa dois recortes circulares no ícone de notificação, ambos geométricos."
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "packages/frontend/apps/electron/resources/web-static/popup.html"
+        ],
+        "createdAt": "2026-12-15T02:07:28.955Z",
+        "reason": "Revisão do rebranding: a animação move um gradiente em um pseudo-elemento vazio, sem rolar texto ou conteúdo."
+      },
+      {
+        "rule": "organic-clip-path",
+        "value": "*",
+        "files": [
+          "packages/frontend/apps/electron/resources/web-static/background-worker.html"
+        ],
+        "createdAt": "2026-12-15T02:07:28.967Z",
+        "reason": "Revisão do rebranding: o CSS compartilhado usa dois recortes circulares no ícone de notificação, ambos geométricos."
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "packages/frontend/apps/electron/resources/web-static/background-worker.html"
+        ],
+        "createdAt": "2026-12-15T02:07:28.981Z",
+        "reason": "Revisão do rebranding: a animação move um gradiente em um pseudo-elemento vazio, sem rolar texto ou conteúdo."
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "files": [
+          "packages/frontend/apps/electron/resources/web-static/styles.06871f6d.css"
+        ],
+        "createdAt": "2026-12-15T02:07:37.785Z",
+        "reason": "Revisão do rebranding: Inter é a fonte existente do editor e foi preservada."
+      }
+    ]
+  }
+}

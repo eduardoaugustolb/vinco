@@ -1,4 +1,5 @@
 import { Scrollable } from '@affine/component';
+import { VincoMark } from '@affine/component/brand';
 import { Avatar } from '@affine/component/ui/avatar';
 import { UserPlanButton } from '@affine/core/components/affine/auth/user-plan-button';
 import { useCatchEventCallback } from '@affine/core/components/hooks/use-catch-event-hook';
@@ -8,7 +9,6 @@ import type { SettingTab } from '@affine/core/modules/dialogs/constant';
 import { type WorkspaceMetadata } from '@affine/core/modules/workspace';
 import { useI18n } from '@affine/i18n';
 import { track } from '@affine/track';
-import { Logo1Icon } from '@blocksuite/icons/rc';
 import { useLiveData, useService } from '@toeverything/infra';
 import clsx from 'clsx';
 import {
@@ -91,7 +91,7 @@ export const SignInButton = () => {
       }, [globalDialogService])}
     >
       <div className="avatar not-sign">
-        <Logo1Icon />
+        <VincoMark />
       </div>
 
       <div className="content">
@@ -167,8 +167,19 @@ export const SettingSidebar = ({
 }) => {
   const t = useI18n();
   const loginStatus = useLiveData(useService(AuthService).session.status$);
-  const generalList = useGeneralSettingList();
-  const workspaceSettingList = useWorkspaceSettingList();
+  const generalList = useGeneralSettingList().filter(
+    item => !BUILD_CONFIG.isElectron || item.key !== 'plans'
+  );
+  const workspaceSettingList = useWorkspaceSettingList().filter(
+    item =>
+      !BUILD_CONFIG.isElectron ||
+      ![
+        'workspace:members',
+        'workspace:embedding',
+        'workspace:billing',
+        'workspace:license',
+      ].includes(item.key)
+  );
   const gotoTab = useCallback(
     (tab: SettingTab) => {
       track.$.settingsPanel.menu.openSettings({ to: tab });
@@ -215,8 +226,10 @@ export const SettingSidebar = ({
         {t['com.affine.settingSidebar.title']()}
       </div>
 
-      {loginStatus === 'unauthenticated' ? <SignInButton /> : null}
-      {loginStatus === 'authenticated' ? (
+      {!BUILD_CONFIG.isElectron && loginStatus === 'unauthenticated' ? (
+        <SignInButton />
+      ) : null}
+      {!BUILD_CONFIG.isElectron && loginStatus === 'authenticated' ? (
         <Suspense>
           <UserInfo
             onAccountSettingClick={onAccountSettingClick}

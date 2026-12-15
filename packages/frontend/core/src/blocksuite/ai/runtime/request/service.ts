@@ -12,6 +12,7 @@ import {
 import { Subject } from 'rxjs';
 
 import type { ActionEventType } from '../../provider';
+import { snapshotDocument } from '../frontend/live-projection';
 import {
   type AIActionId,
   type AIActionOptions,
@@ -22,6 +23,7 @@ import {
   CopilotClient,
   type CopilotClient as CopilotClientType,
 } from './copilot-client';
+import { LocalCopilotClient } from './local-copilot-client';
 import { textToText, toImage } from './message-transport';
 
 type CreateSessionOptions = BlockSuitePresets.AICreateSessionOptions;
@@ -60,6 +62,7 @@ export class AIRequestService {
   ) {}
 
   async waitForSelectedSources(docIds: string[]) {
+    if (this.client.isLocal) return;
     if (!this.syncSelectedSources) {
       throw new Error('Selected sources cannot be synchronized');
     }
@@ -338,13 +341,29 @@ export class AIRequestService {
       client: this.client,
       sessionId,
       content: definition.buildContent?.(options) ?? options.input,
-      params: definition.buildParams?.(options),
+      params: {
+        ...definition.buildParams?.(options),
+        ...(this.client.isLocal && options.host
+          ? {
+              localEditorContext: snapshotDocument(
+                options.host,
+                crypto.randomUUID(),
+                { limit: 200 }
+              ),
+            }
+          : {}),
+      },
       timeout: definition.timeout,
       endpoint: definition.endpoint,
       actionId,
       actionVersion,
     };
 
+    if (this.client.isLocal && definition.responseType === 'image') {
+      throw new Error(
+        'Image generation is not available for the local ChatGPT provider yet.'
+      );
+    }
     const stream =
       definition.responseType === 'image'
         ? toImage(transportOptions)
@@ -365,7 +384,9 @@ export function createAIRequestService(
   syncSelectedSources?: (docIds: string[]) => Promise<void>
 ) {
   return new AIRequestService(
-    new CopilotClient(gql, eventSource, realtime),
+    BUILD_CONFIG.isElectron
+      ? new LocalCopilotClient()
+      : new CopilotClient(gql, eventSource, realtime),
     syncSelectedSources
   );
 }

@@ -82,11 +82,13 @@ export class AuthService extends Service {
   }
 
   private onServerStarted() {
+    if (BUILD_CONFIG.isElectron) return;
     this.session.revalidate();
     this.subscribeProfile();
   }
 
   private onApplicationFocused() {
+    if (BUILD_CONFIG.isElectron) return;
     this.session.revalidate();
   }
 

@@ -25,6 +25,15 @@ export function setupAIProvider(
 ) {
   setAIRequestService(requestService);
 
+  if (requestService.client.isLocal) {
+    const localUser = { id: 'local', name: 'Você', email: '', avatarUrl: null };
+    AIProvider.provide('userInfo', () => localUser);
+    AIAppEvents.userInfo.next(localUser);
+    AIProvider.provide('photoEngine', { searchImages: async () => [] });
+    AIProvider.provide('onboarding', () => {});
+    return () => setAIRequestService(null);
+  }
+
   AIProvider.provide('userInfo', () => {
     return toAIUserInfo(authService.session.account$.value);
   });

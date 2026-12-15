@@ -67,6 +67,11 @@ export class DelegatedEditorHost {
   constructor(private readonly options: HostOptions) {}
 
   context() {
+    if (BUILD_CONFIG.isElectron) {
+      return JSON.stringify(
+        snapshotDocument(this.options.host, this.editorStateId, { limit: 200 })
+      );
+    }
     return JSON.stringify({
       workspace_id: this.options.workspaceId,
       doc_id: this.options.docId,
@@ -76,6 +81,10 @@ export class DelegatedEditorHost {
   }
 
   async start() {
+    if (BUILD_CONFIG.isElectron) {
+      this.disposed = false;
+      return;
+    }
     this.disposed = false;
     this.subscription = this.options.realtime
       .subscribe('copilot.delegated.tool.requested', {
@@ -121,6 +130,7 @@ export class DelegatedEditorHost {
 
   dispose() {
     this.disposed = true;
+    if (BUILD_CONFIG.isElectron) return;
     this.subscription?.unsubscribe();
     this.blockSubscription?.unsubscribe();
     this.selectionSubscription?.unsubscribe();
@@ -147,6 +157,7 @@ export class DelegatedEditorHost {
   }
 
   async sync() {
+    if (BUILD_CONFIG.isElectron) return;
     while (!this.disposed) {
       this.refreshMetadataState();
       if (this.stateUpsert) {

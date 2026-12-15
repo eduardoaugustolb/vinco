@@ -14,8 +14,8 @@ export const AnimateInTooltip = ({
   return (
     <>
       <div className={styles.tooltip}>
-        AFFiNE is a workspace with fully merged docs, <br />
-        whiteboards and databases
+        Vinco brings your docs, <br />
+        whiteboards and databases together
       </div>
       <div className={styles.next}>
         {visible ? (

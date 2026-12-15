@@ -1,3 +1,4 @@
+import { apis } from '@affine/electron-api';
 import { getCopilotRouteOptionsQuery } from '@affine/graphql';
 import { signal } from '@preact/signals-core';
 import { Service } from '@toeverything/infra';
@@ -29,6 +30,17 @@ export class AIModelService extends Service {
     subscriptionService: SubscriptionService
   ) {
     super();
+    if (BUILD_CONFIG.isElectron) {
+      const refresh = () => {
+        if (this.workspaceId && this.routeId)
+          void this.load(this.workspaceId, this.routeId).catch(console.error);
+      };
+      window.addEventListener('local-ai-changed', refresh);
+      this.disposables.push(() =>
+        window.removeEventListener('local-ai-changed', refresh)
+      );
+      return;
+    }
     const subscription = subscriptionService.subscription.ai$.subscribe(() => {
       if (this.workspaceId && this.routeId) {
         this.load(this.workspaceId, this.routeId).catch(console.error);
@@ -52,6 +64,17 @@ export class AIModelService extends Service {
 
   setModel(modelId: string | undefined) {
     if (!this.workspaceId || !this.routeId) return;
+    if (BUILD_CONFIG.isElectron) {
+      const selected = modelId ?? this.models.value[0]?.id;
+      if (selected)
+        void apis?.localAI
+          .selectModel(this.workspaceId, selected)
+          .then(() => {
+            this.modelId.value = selected;
+          })
+          .catch(console.error);
+      return;
+    }
     if (
       modelId &&
       !this.models.value.find(model => model.id === modelId)?.available
@@ -67,6 +90,36 @@ export class AIModelService extends Service {
 
   private async load(workspaceId: string, routeId: string) {
     const requestId = ++this.requestId;
+    if (BUILD_CONFIG.isElectron) {
+      if (!apis?.localAI) return;
+      const status = await apis.localAI.status(workspaceId);
+      if (!status.connected) {
+        if (requestId === this.requestId) {
+          this.models.value = [];
+          this.modelId.value = undefined;
+        }
+        return;
+      }
+      const models = await apis.localAI.models();
+      if (requestId !== this.requestId) return;
+      this.models.value = models.map(model => ({
+        id: model.id,
+        name: model.name,
+        category:
+          status.method === 'opencode'
+            ? 'OpenCode'
+            : status.method === 'apiKey'
+              ? 'OpenAI API'
+              : 'OpenAI — ChatGPT',
+        version: model.id,
+        available: true,
+      }));
+      const fallback = status.method === 'chatgpt' ? models[0]?.id : undefined;
+      this.modelId.value = status.modelId ?? fallback;
+      if (!status.modelId && fallback)
+        await apis.localAI.selectModel(workspaceId, fallback);
+      return;
+    }
     const result = await this.gqlService.gql({
       query: getCopilotRouteOptionsQuery,
       variables: { promptName: routeId },

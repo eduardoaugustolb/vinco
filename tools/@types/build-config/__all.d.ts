@@ -29,6 +29,7 @@ declare interface BUILD_CONFIG_TYPE {
   changelogUrl: string;
   pricingUrl: string;
   downloadUrl: string;
+  storeUrl: string;
   discordUrl: string;
   requestLicenseUrl: string;
   // see: tools/workers

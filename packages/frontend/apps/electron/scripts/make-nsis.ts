@@ -12,6 +12,7 @@ import {
   icoPath,
   platform,
   productName,
+  profileName,
   REPO_ROOT,
   ROOT,
 } from './make-env.js';
@@ -53,7 +54,7 @@ async function make() {
         icon: iconPngPath,
         extraMetadata: {
           // do not use package.json's name
-          name: productName,
+          name: profileName,
         },
         nsis: {
           differentialPackage: false,

@@ -1,0 +1,99 @@
+name: Vinco CI
+
+on:
+  pull_request:
+  push:
+    branches: ['**']
+
+permissions:
+  contents: read
+
+jobs:
+  quality:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+      - name: Check changes
+        env:
+          BEFORE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          base="$BEFORE"
+          if ! git cat-file -e "$base^{commit}" 2>/dev/null; then
+            base="$(git merge-base HEAD origin/main 2>/dev/null || git rev-parse HEAD^)"
+          fi
+          git diff --check "$base" HEAD
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - run: bun run --cwd packages/frontend/apps/electron test:local
+
+  build:
+    needs: quality
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+      - name: Install native build tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes clang cmake make pkg-config build-essential squashfs-tools
+          rustup show
+      - run: bun install --frozen-lockfile --ignore-scripts
+      - name: Build Vinco
+        env:
+          BUILD_TYPE: stable
+          NODE_ENV: production
+        run: bun run --cwd packages/frontend/apps/electron make:local
+      - name: Prepare release files
+        run: |
+          mkdir release
+          cp packages/frontend/apps/electron/out/local-ai/make/AppImage/x64/Vinco-*.AppImage release/Vinco-linux-x64.AppImage
+          cd release
+          ./Vinco-linux-x64.AppImage --appimage-extract '*.desktop'
+          grep -Fx 'Name=Vinco' squashfs-root/Vinco.desktop
+          sha256sum Vinco-linux-x64.AppImage > SHA256SUMS
+      - uses: actions/upload-artifact@v6
+        with:
+          name: vinco-linux-x64
+          path: |
+            release/Vinco-linux-x64.AppImage
+            release/SHA256SUMS
+          if-no-files-found: error
+          compression-level: 0
+
+  release:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.2
+      - uses: actions/download-artifact@v7
+        with:
+          name: vinco-linux-x64
+          path: release
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="$(bun -p 'require("./packages/frontend/apps/electron/package.json").version')"
+          tag="v${version}-${GITHUB_SHA:0:12}"
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" release/* --clobber
+          else
+            gh release create "$tag" release/* --target "$GITHUB_SHA" --title "Vinco $version" --generate-notes
+          fi

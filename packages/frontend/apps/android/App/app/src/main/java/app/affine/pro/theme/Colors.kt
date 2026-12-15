@@ -32,7 +32,7 @@ val affineLightScheme = AFFiNEColorScheme(
     textPrimary = AFFiNEColorTokens.Grey900,
     textSecondary = AFFiNEColorTokens.Grey600,
     textDisable = AFFiNEColorTokens.Grey400,
-    textEmphasis = AFFiNEColorTokens.AFFiNE600,
+    textEmphasis = AFFiNEColorTokens.VincoLight,
     backgroundPrimary = AFFiNEColorTokens.BaseWhite,
     backgroundSecondary = AFFiNEColorTokens.Grey100,
     backgroundOverlayPanel = AFFiNEColorTokens.Grey50,
@@ -47,7 +47,7 @@ val affineLightScheme = AFFiNEColorScheme(
     iconSecondary = AFFiNEColorTokens.Grey400,
     iconTertiary = AFFiNEColorTokens.Grey300,
     iconDisable = AFFiNEColorTokens.Grey400,
-    iconActivated = AFFiNEColorTokens.AFFiNE600,
+    iconActivated = AFFiNEColorTokens.VincoLight,
     divider = AFFiNEColorTokens.TransparentGrey400,
 )
 
@@ -55,7 +55,7 @@ val affineDarkScheme = AFFiNEColorScheme(
     textPrimary = AFFiNEColorTokens.Grey200,
     textSecondary = AFFiNEColorTokens.Grey500,
     textDisable = AFFiNEColorTokens.Grey700,
-    textEmphasis = AFFiNEColorTokens.AFFiNE500,
+    textEmphasis = AFFiNEColorTokens.VincoDark,
     backgroundPrimary = AFFiNEColorTokens.Grey950,
     backgroundSecondary = AFFiNEColorTokens.Grey900,
     backgroundOverlayPanel = AFFiNEColorTokens.Grey900,
@@ -70,7 +70,7 @@ val affineDarkScheme = AFFiNEColorScheme(
     iconSecondary = AFFiNEColorTokens.Grey300,
     iconTertiary = AFFiNEColorTokens.Grey700,
     iconDisable = AFFiNEColorTokens.Grey800,
-    iconActivated = AFFiNEColorTokens.AFFiNE600,
+    iconActivated = AFFiNEColorTokens.VincoDark,
     divider = AFFiNEColorTokens.TransparentGrey300,
 )
 
@@ -210,18 +210,8 @@ object AFFiNEColorTokens {
     val Blue900 = Color(0XFF1C70A5)
     val Blue950 = Color(0XFF004B7B)
     
-    val AFFiNE25 = Color(0XFFE2F4FF)
-    val AFFiNE50 = Color(0XFFCAE9FF)
-    val AFFiNE100 = Color(0XFF8FD1FF)
-    val AFFiNE200 = Color(0XFF79C8FF)
-    val AFFiNE300 = Color(0XFF5EBCFF)
-    val AFFiNE400 = Color(0XFF49B1FA)
-    val AFFiNE500 = Color(0XFF29A2FA)
-    val AFFiNE600 = Color(0XFF1D96EB)
-    val AFFiNE700 = Color(0XFF158ADE)
-    val AFFiNE800 = Color(0XFF035F9F)
-    val AFFiNE900 = Color(0XFF003C67)
-    val AFFiNE950 = Color(0XFF002742)
+    val VincoLight = Color(0XFFBE3519)
+    val VincoDark = Color(0XFFFF8265)
     
     val Indigo25 = Color(0XFFF5F7FF)
     val Indigo50 = Color(0XFFEEF2FF)

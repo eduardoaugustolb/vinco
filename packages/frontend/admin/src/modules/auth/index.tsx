@@ -7,9 +7,9 @@ import { useCallback, useRef } from 'react';
 import { Navigate } from 'react-router-dom';
 import { toast } from 'sonner';
 
+import mark from '../../../../brand/mark.svg';
 import { affineFetch } from '../../fetch-utils';
 import { isAdmin, useCurrentUser, useRevalidateCurrentUser } from '../common';
-import logo from './logo.svg';
 
 export function Auth() {
   const currentUser = useCurrentUser();
@@ -82,9 +82,9 @@ export function Auth() {
       <div className="flex items-center justify-center py-12">
         <div className="mx-auto grid w-[350px] gap-6">
           <div className="grid gap-2 text-center">
-            <h1 className="text-3xl font-bold">Login</h1>
+            <h1 className="text-3xl font-bold">Sign in to Vinco</h1>
             <p className="text-balance text-muted-foreground">
-              Enter your email below to login to your account
+              Use your administrator account.
             </p>
           </div>
           <form onSubmit={login} action="#">
@@ -119,12 +119,8 @@ export function Auth() {
           </form>
         </div>
       </div>
-      <div className="hidden bg-muted lg:flex lg:justify-center">
-        <img
-          src={logo}
-          alt="Image"
-          className="h-1/2 object-cover dark:brightness-[0.2] dark:grayscale relative top-1/4 "
-        />
+      <div className="hidden bg-muted lg:flex lg:items-center lg:justify-center">
+        <img src={mark} alt="" className="w-2/3" />
       </div>
     </div>
   );

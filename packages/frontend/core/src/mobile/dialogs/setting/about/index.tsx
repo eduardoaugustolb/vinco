@@ -7,7 +7,7 @@ export const AboutGroup = () => {
   const t = useI18n();
 
   return (
-    <SettingGroup title={t['com.affine.mobile.setting.about.title']()}>
+    <SettingGroup title={t['com.affine.aboutAFFiNE.title']()}>
       <RowLayout label={t['com.affine.mobile.setting.about.appVersion']()}>
         {BUILD_CONFIG.isIOS
           ? hiddenVersionVariant(BUILD_CONFIG.appVersion)

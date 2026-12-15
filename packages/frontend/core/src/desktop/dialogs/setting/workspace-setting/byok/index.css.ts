@@ -8,6 +8,25 @@ export const stack = style({
   gap: 24,
 });
 
+export const localSettingsBody = style({
+  display: 'flex',
+  flexDirection: 'column',
+  gap: 12,
+  padding: 16,
+});
+export const localSettingsActions = style({
+  display: 'flex',
+  flexWrap: 'wrap',
+  gap: 8,
+});
+export const localModelSelect = style({
+  padding: 8,
+  borderRadius: 6,
+  color: cssVarV2('text/primary'),
+  background: cssVarV2('layer/background/primary'),
+  border: `1px solid ${cssVarV2('layer/insideBorder/border')}`,
+});
+
 export const panel = style({
   border: `1px solid ${cssVarV2('layer/insideBorder/border')}`,
   borderRadius: 8,

@@ -8,10 +8,10 @@ import fs from 'fs-extra';
 import {
   arch,
   buildType,
-  iconUrl,
   icoPath,
   platform,
   productName,
+  profileName,
   ROOT,
 } from './make-env.js';
 
@@ -35,7 +35,7 @@ async function make() {
   const packageJSON = await fs.readJson(path.resolve(ROOT, 'package.json'));
 
   const winstallerConfig: ElectronWinstallerOptions = {
-    name: appName,
+    name: profileName,
     title: appName,
     noMsi: true,
     exe: `${appName}.exe`,
@@ -43,9 +43,9 @@ async function make() {
     version: packageJSON.version,
     appDirectory,
     outputDirectory: outPath,
-    iconUrl: iconUrl,
+    iconUrl: '',
     setupIcon: icoPath,
-    loadingGif: path.resolve(ROOT, './resources/icons/affine_installing.gif'),
+    loadingGif: path.resolve(ROOT, './resources/icons/installing.gif'),
   };
 
   await createWindowsInstaller(winstallerConfig);

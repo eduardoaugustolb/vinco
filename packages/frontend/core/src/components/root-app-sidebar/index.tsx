@@ -103,7 +103,7 @@ const AIChatButton = () => {
     workbench.location$.selector(location => location.pathname === '/chat')
   );
 
-  if (!enableAI || !serverFeatures?.copilot) {
+  if (!BUILD_CONFIG.isElectron && (!enableAI || !serverFeatures?.copilot)) {
     return null;
   }
 

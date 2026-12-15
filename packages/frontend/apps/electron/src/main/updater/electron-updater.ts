@@ -11,7 +11,7 @@ const mode = process.env.NODE_ENV;
 const isDev = mode === 'development';
 
 // skip auto update in dev mode & internal
-const disabled = buildType === 'internal' || isDev;
+const disabled = BUILD_CONFIG.isElectron || buildType === 'internal' || isDev;
 
 export const autoUpdater =
   process.platform === 'win32' ? new WindowsUpdater() : defaultAutoUpdater;

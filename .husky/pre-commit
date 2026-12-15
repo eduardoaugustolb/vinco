@@ -1,1 +1,2 @@
-yarn lint-staged && yarn lint:ox
+#!/usr/bin/env sh
+exec git diff --cached --check

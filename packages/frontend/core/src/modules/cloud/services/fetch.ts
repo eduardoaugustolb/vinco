@@ -30,6 +30,11 @@ export class FetchService extends Service {
    * fetch with custom custom timeout and error handling.
    */
   fetch = async (input: string, init?: FetchInit): Promise<Response> => {
+    if (BUILD_CONFIG.isElectron) {
+      throw new Error(
+        'AFFiNE cloud services are disabled in this local desktop fork.'
+      );
+    }
     logger.debug('fetch', input);
     const externalSignal = init?.signal;
     if (externalSignal?.aborted) {

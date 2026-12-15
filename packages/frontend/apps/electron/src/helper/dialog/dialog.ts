@@ -217,7 +217,7 @@ export async function loadDBFile(): Promise<LoadDBFileResult> {
           extensions: ['db', 'affine'],
         },
       ],
-      message: 'Load Workspace from a AFFiNE file',
+      message: 'Load a workspace from a .db or .affine file',
     });
     const selectedPath = ret.filePaths?.[0];
     if (ret.canceled || !selectedPath) {

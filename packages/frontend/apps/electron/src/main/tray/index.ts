@@ -10,7 +10,7 @@ import {
 import { map, shareReplay } from 'rxjs';
 
 import { isMacOS } from '../../shared/utils';
-import { applicationMenuSubjects } from '../application-menu';
+import { appDisplayName, applicationMenuSubjects } from '../application-menu';
 import { beforeAppQuit } from '../cleanup';
 import { logger } from '../logger';
 import {
@@ -90,7 +90,7 @@ class TrayState implements Disposable {
     .resize({ width: 18, height: 18 });
 
   // tray's tooltip
-  tooltip: string = 'AFFiNE';
+  tooltip = appDisplayName;
 
   constructor() {
     this.icon.setTemplateImage(true);
@@ -252,9 +252,9 @@ class TrayState implements Disposable {
       key: 'secondary',
       getConfig: () => [
         {
-          label: 'Open AFFiNE',
+          label: `Open ${appDisplayName}`,
           click: () => {
-            logger.info('User action: Open AFFiNE');
+            logger.info(`User action: Open ${appDisplayName}`);
             activateMainWindow();
           },
         },
@@ -269,7 +269,7 @@ class TrayState implements Disposable {
           },
         },
         {
-          label: `About ${app.getName()}`,
+          label: `About ${appDisplayName}`,
           click: () => {
             activateMainWindow();
             applicationMenuSubjects.openInSettingModal$.next({
@@ -279,9 +279,9 @@ class TrayState implements Disposable {
         },
         'separator',
         {
-          label: 'Quit AFFiNE Completely...',
+          label: `Quit ${appDisplayName} Completely...`,
           click: () => {
-            logger.info('User action: Quit AFFiNE Completely');
+            logger.info(`User action: Quit ${appDisplayName} Completely`);
             app.quit();
           },
         },

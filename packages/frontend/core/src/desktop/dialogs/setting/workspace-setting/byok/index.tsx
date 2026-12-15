@@ -33,8 +33,12 @@ import { probeChecks } from './model-utils';
 import type { ByokKey, ByokSettings, ByokUsagePoint, GqlFn } from './types';
 import { ByokStorage } from './types';
 import { UsagePanel } from './usage';
+import { LocalAISettings } from './local-ai-settings';
 
-export const WorkspaceByokSetting = () => {
+export const WorkspaceByokSetting = () =>
+  BUILD_CONFIG.isElectron ? <LocalAISettings /> : <CloudWorkspaceByokSetting />;
+
+const CloudWorkspaceByokSetting = () => {
   const t = useI18n();
   const workspace = useService(WorkspaceService).workspace;
   const workspaceServer = useService(WorkspaceServerService);

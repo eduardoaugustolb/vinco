@@ -24,22 +24,15 @@ import { SwipeDialog } from './swipe-dialog';
 import { UserProfile } from './user-profile';
 import { UserUsage } from './user-usage';
 
-const AFFINE_MOBILE_STORE_URL = BUILD_CONFIG.isIOS
-  ? 'https://apps.apple.com/app/notes-whiteboard-ai-affine/id6736937980'
-  : BUILD_CONFIG.isAndroid
-    ? 'https://play.google.com/store/apps/details?id=app.affine.pro'
-    : undefined;
-const AFFINE_DOWNLOAD_URL = 'https://affine.pro/download';
-
 const SupportGroup = () => {
   const t = useI18n();
   const urlService = useService(UrlService);
 
   const shareApp = useCallback(async () => {
     const shareData = {
-      title: 'AFFiNE',
+      title: 'Vinco',
       text: t['com.affine.mobile.setting.support.invite-message'](),
-      url: AFFINE_DOWNLOAD_URL,
+      url: BUILD_CONFIG.downloadUrl,
     };
 
     if ('share' in navigator && typeof navigator.share === 'function') {
@@ -53,27 +46,29 @@ const SupportGroup = () => {
       }
     }
 
-    const copied = await copyTextToClipboard(AFFINE_DOWNLOAD_URL);
+    const copied = await copyTextToClipboard(BUILD_CONFIG.downloadUrl);
     if (copied) {
       notify.success({ title: t['Copied link to clipboard']() });
       return;
     }
 
-    urlService.openExternal(AFFINE_DOWNLOAD_URL);
+    urlService.openExternal(BUILD_CONFIG.downloadUrl);
   }, [t, urlService]);
 
   return (
     <SettingGroup title={t['com.affine.mobile.setting.support.title']()}>
-      {AFFINE_MOBILE_STORE_URL ? (
+      {BUILD_CONFIG.storeUrl ? (
         <RowLayout
           label={t['com.affine.mobile.setting.support.rate']()}
-          onClick={() => urlService.openExternal(AFFINE_MOBILE_STORE_URL)}
+          onClick={() => urlService.openExternal(BUILD_CONFIG.storeUrl)}
         />
       ) : null}
-      <RowLayout
-        label={t['com.affine.mobile.setting.support.invite']()}
-        onClick={() => void shareApp()}
-      />
+      {BUILD_CONFIG.downloadUrl ? (
+        <RowLayout
+          label={t['com.affine.mobile.setting.support.invite']()}
+          onClick={() => void shareApp()}
+        />
+      ) : null}
     </SettingGroup>
   );
 };
@@ -125,7 +120,9 @@ const MobileSetting = ({
       <AppearanceGroup />
       <AboutGroup />
       <ExperimentalFeatureSetting />
-      <SupportGroup />
+      {BUILD_CONFIG.downloadUrl || BUILD_CONFIG.storeUrl ? (
+        <SupportGroup />
+      ) : null}
       <OthersGroup />
       <DangerZoneGroup onDeleteFinished={onDeleteFinished} />
     </div>

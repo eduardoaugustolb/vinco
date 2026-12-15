@@ -95,6 +95,17 @@ export function handleError(src: any) {
 }
 
 export class CopilotClient {
+  readonly isLocal: boolean = false;
+
+  async *streamLocal(_options: {
+    sessionId: string;
+    retry?: boolean;
+    objectStream?: boolean;
+    signal?: AbortSignal;
+  }): AsyncIterable<string> {
+    throw new Error('Local AI is only available in the desktop application.');
+  }
+
   constructor(
     readonly gql: <Query extends GraphQLQuery>(
       options: QueryOptions<Query>

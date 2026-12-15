@@ -5,6 +5,7 @@ import {
   Menu,
   type MenuProps,
 } from '@affine/component';
+import { VincoMark } from '@affine/component/brand';
 import {
   type AuthAccountInfo,
   AuthService,
@@ -23,6 +24,14 @@ import { TeamList } from './team-list';
 import { UnknownUserIcon } from './unknow-user';
 
 export default function UserInfo() {
+  return BUILD_CONFIG.isElectron ? (
+    <VincoMark width={20} height={20} aria-label="Vinco" />
+  ) : (
+    <CloudUserInfo />
+  );
+}
+
+function CloudUserInfo() {
   const session = useService(AuthService).session;
   const account = useLiveData(session.account$);
   return account ? (

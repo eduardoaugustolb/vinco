@@ -45,7 +45,13 @@ export function getBuildConfig(
         editorVersion: pkg.version,
         githubUrl: 'https://github.com/toeverything/AFFiNE',
         changelogUrl: 'https://affine.pro/what-is-new',
-        downloadUrl: 'https://affine.pro/download',
+        downloadUrl: process.env.VINCO_DOWNLOAD_URL ?? '',
+        storeUrl:
+          (distribution === 'ios'
+            ? process.env.VINCO_APP_STORE_URL
+            : distribution === 'android'
+              ? process.env.VINCO_PLAY_STORE_URL
+              : '') ?? '',
         pricingUrl: 'https://affine.pro/pricing',
         discordUrl: 'https://affine.pro/redirect/discord',
         requestLicenseUrl: 'https://affine.pro/redirect/license',

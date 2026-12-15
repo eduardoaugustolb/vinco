@@ -14,6 +14,7 @@ import {
 
 import { CALENDAR_INTEGRATION_SCROLL_ANCHOR } from '../../navigation-constants';
 import { SubPageProvider, useSubPageIsland } from '../../sub-page';
+import { LocalAISettings } from '../byok/local-ai-settings';
 import {
   IntegrationCard,
   IntegrationCardContent,
@@ -24,6 +25,18 @@ import { type IntegrationItem } from './constants';
 import { list } from './index.css';
 
 export const IntegrationSetting = ({
+  scrollAnchor,
+}: {
+  scrollAnchor?: string;
+}) => {
+  return BUILD_CONFIG.isElectron ? (
+    <LocalAISettings />
+  ) : (
+    <CloudIntegrationSetting scrollAnchor={scrollAnchor} />
+  );
+};
+
+const CloudIntegrationSetting = ({
   scrollAnchor,
 }: {
   scrollAnchor?: string;

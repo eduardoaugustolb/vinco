@@ -2,7 +2,11 @@ import { ServerService } from '@affine/core/modules/cloud';
 import { FeatureFlagService } from '@affine/core/modules/feature-flag';
 import { useLiveData, useService } from '@toeverything/infra';
 
-export const useEnableAI = () => {
+export const useEnableAI = BUILD_CONFIG.isElectron
+  ? () => true
+  : useCloudEnableAI;
+
+function useCloudEnableAI() {
   const featureFlagService = useService(FeatureFlagService);
   const aiFeature = useLiveData(featureFlagService.flags.enable_ai.$);
 
@@ -11,4 +15,4 @@ export const useEnableAI = () => {
   const aiConfig = serverConfig.copilot;
 
   return aiFeature && aiConfig;
-};
+}

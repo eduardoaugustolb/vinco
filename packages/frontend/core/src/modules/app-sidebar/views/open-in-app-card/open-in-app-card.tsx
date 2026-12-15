@@ -56,20 +56,22 @@ export const OpenInAppCard = () => {
             onClick={onDismiss}
           />
         </div>
-        <div className={styles.subtitleRow}>
-          <Trans i18nKey="com.affine.open-in-app.card.subtitle">
-            Don&apos;t have the app?
-            <a
-              href="https://affine.pro/download"
-              target="_blank"
-              rel="noreferrer"
-              className={styles.link}
-            >
-              Click to download
-            </a>
-            .
-          </Trans>
-        </div>
+        {BUILD_CONFIG.downloadUrl ? (
+          <div className={styles.subtitleRow}>
+            <Trans i18nKey="com.affine.open-in-app.card.subtitle">
+              Don&apos;t have the app?
+              <a
+                href={BUILD_CONFIG.downloadUrl}
+                target="_blank"
+                rel="noreferrer"
+                className={styles.link}
+              >
+                Click to download
+              </a>
+              .
+            </Trans>
+          </div>
+        ) : null}
         <div className={styles.controlsRow}>
           <label className={styles.rememberLabel}>
             <Checkbox

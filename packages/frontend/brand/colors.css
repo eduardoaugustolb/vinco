@@ -1,0 +1,28 @@
+:root,
+[data-theme='light'],
+[data-theme='dark'] {
+  --affine-brand-color: #e44321;
+  --affine-primary-color: #be3519;
+  --affine-primary-color-04: rgb(228 67 33 / 4%);
+  --affine-text-emphasis-color: var(--affine-primary-color);
+  --affine-link-color: var(--affine-primary-color);
+  --affine-active-shadow: 0 0 0 2px rgb(228 67 33 / 30%);
+  --affine-large-button-effect: 0 12px 21px 4px rgb(228 67 33 / 15%);
+  --affine-v2-button-primary: #be3519;
+  --affine-v2-button-checkBox: var(--affine-v2-button-primary);
+  --affine-v2-button-actionActive: rgb(228 67 33 / 10%);
+  --affine-v2-icon-activated: var(--affine-primary-color);
+  --affine-v2-input-border-active: var(--affine-primary-color);
+  --affine-v2-layer-insideBorder-primaryBorder: var(--affine-primary-color);
+  --affine-v2-loading-foreground: var(--affine-primary-color);
+  --affine-v2-radio-active-chekced: var(--affine-primary-color);
+  --affine-v2-tab-divider-indicator: var(--affine-primary-color);
+  --affine-v2-text-emphasis: var(--affine-primary-color);
+  --affine-v2-text-link: var(--affine-link-color);
+  --affine-v2-toggle-background: var(--affine-v2-button-primary);
+}
+
+[data-theme='dark'] {
+  --affine-primary-color: #ff8265;
+  --affine-primary-color-04: rgb(255 130 101 / 10%);
+}

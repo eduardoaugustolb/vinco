@@ -114,6 +114,10 @@ export class ServerConfigStore extends Store {
     serverBaseUrl: string,
     abortSignal?: AbortSignal
   ): Promise<ServerConfigType> {
+    if (BUILD_CONFIG.isElectron)
+      throw new Error(
+        'Remote servers are disabled in this local desktop fork.'
+      );
     try {
       const gql = gqlFetcherFactory(
         `${serverBaseUrl}/graphql`,

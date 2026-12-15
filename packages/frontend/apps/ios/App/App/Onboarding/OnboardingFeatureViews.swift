@@ -64,7 +64,7 @@ struct FeaturePage: View {
     feature.titleSegments.reduce(Text("")) { partial, segment in
       partial
         + Text(LocalizedStringKey(segment.text))
-        .foregroundColor(segment.isHighlighted ? AffineColors.buttonPrimary.color : AffineColors.textPrimary.color)
+        .foregroundColor(segment.isHighlighted ? AffineColors.textEmphasis.color : AffineColors.textPrimary.color)
     }
     .font(.system(size: 30, weight: .bold))
     .multilineTextAlignment(.center)

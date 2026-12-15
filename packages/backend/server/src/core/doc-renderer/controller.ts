@@ -6,7 +6,7 @@ import { Controller, Get, Logger, Req, Res } from '@nestjs/common';
 import type { Request, Response } from 'express';
 import isMobile from 'is-mobile';
 
-import { Config, getRequestTrackerId, metrics } from '../../base';
+import { Config, getRequestTrackerId, metrics, URLHelper } from '../../base';
 import { Models } from '../../models';
 import { type DocPreviewExposure, htmlSanitize } from '../../native';
 import { Public } from '../auth';
@@ -61,7 +61,8 @@ export class DocRendererController {
     private readonly doc: DocReader,
     private readonly models: Models,
     private readonly config: Config,
-    private readonly permission: PermissionService
+    private readonly permission: PermissionService,
+    private readonly url: URLHelper
   ) {
     this.webAssets = this.readHtmlAssets(join(env.projectRoot, 'static'));
     this.mobileAssets = this.readHtmlAssets(
@@ -226,11 +227,9 @@ export class DocRendererController {
       envMeta.isSelfHosted = true;
     }
 
-    const title = opts?.title
-      ? htmlSanitize(`${opts.title} | AFFiNE`)
-      : 'AFFiNE';
+    const title = opts?.title ? htmlSanitize(`${opts.title} · Vinco`) : 'Vinco';
     const summary = opts ? htmlSanitize(opts.summary) : assets.description;
-    const image = opts?.avatar ?? 'https://affine.pro/og.jpeg';
+    const image = opts?.avatar ?? `${this.url.requestBaseUrl}/imgs/vinco.png`;
 
     // TODO(@forehalo): parse assets/index.html
     return `<!DOCTYPE html>
@@ -248,15 +247,14 @@ export class DocRendererController {
       name="apple-mobile-web-app-status-bar-style"
       content="black-translucent"
     />
-    ${env.selfhosted ? '' : '<meta name="apple-itunes-app" content="app-id=6736937980" />'}
 
     <title>${title}</title>
-    <meta name="theme-color" content="#fafafa" />
+    <meta name="theme-color" content="#FFFAF0" />
     ${assets.publicPath.startsWith('/') ? '' : `<link rel="preconnect" href="${assets.publicPath}" />`}
     <link rel="manifest" href="/manifest.json" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="icon" sizes="192x192" href="/favicon-192.png" />
-    <link rel="shortcut icon" href="/favicon.ico?v=2" />
+    <link rel="shortcut icon" href="/favicon.ico?v=3" />
     <meta name="emotion-insertion-point" content="" />
     ${indexable ? '' : '<meta name="robots" content="noindex, nofollow" />'}
     <meta
@@ -264,7 +262,6 @@ export class DocRendererController {
       content="${title}"
     />
     <meta name="twitter:description" content="${summary}" />
-    <meta name="twitter:site" content="@AffineOfficial" />
     <meta name="twitter:image" content="${image}" />
     <meta property="og:title" content="${title}" />
     <meta property="og:description" content="${summary}" />

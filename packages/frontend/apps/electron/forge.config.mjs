@@ -12,17 +12,18 @@ import {
   arch,
   buildType,
   icnsPath,
-  iconUrl,
   iconX64PngPath,
   iconX512PngPath,
   icoPath,
   platform,
   productName,
-} from './scripts/make-env.js';
+  profileName,
+} from './scripts/make-env.ts';
 
 const fromBuildIdentifier = utils.fromBuildIdentifier;
 
-const linuxMimeTypes = [`x-scheme-handler/${productName.toLowerCase()}`];
+const scheme = profileName.toLowerCase();
+const linuxMimeTypes = [`x-scheme-handler/${scheme}`];
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url));
 
@@ -170,7 +171,7 @@ const makers = [
       config: {
         format: 'ULMO',
         icon: icnsPath,
-        name: 'AFFiNE',
+        name: productName,
         'icon-size': 128,
         background: path.join(
           __dirname,
@@ -213,10 +214,11 @@ const makers = [
   !process.env.SKIP_BUNDLE && {
     name: '@electron-forge/maker-squirrel',
     config: {
-      name: productName,
+      name: profileName,
+      title: productName,
       setupIcon: icoPath,
-      iconUrl: iconUrl,
-      loadingGif: './resources/icons/affine_installing.gif',
+      iconUrl: '',
+      loadingGif: './resources/icons/installing.gif',
     },
   },
   !process.env.SKIP_BUNDLE && {
@@ -246,10 +248,11 @@ const makers = [
   !process.env.SKIP_BUNDLE && {
     name: '@electron-forge/maker-deb',
     config: {
-      bin: productName,
       options: {
-        name: productName,
+        name: scheme,
+        bin: productName,
         productName,
+        genericName: productName,
         icon: iconX512PngPath,
         mimeType: linuxMimeTypes,
         scripts: {
@@ -269,6 +272,7 @@ const makers = [
       options: {
         mimeType: linuxMimeTypes,
         productName,
+        genericName: productName,
         bin: productName,
         id: fromBuildIdentifier(appIdMap),
         icon: { '64x64': iconX64PngPath, '512x512': iconX512PngPath },
@@ -332,7 +336,7 @@ export default {
   packagerConfig: {
     name: productName,
     appBundleId: fromBuildIdentifier(appIdMap),
-    icon: icnsPath,
+    icon: platform === 'win32' ? icoPath : icnsPath,
     osxSign: process.env.AFFINE_UNSIGNED_PACKAGE
       ? undefined
       : {
@@ -356,7 +360,7 @@ export default {
     protocols: [
       {
         name: productName,
-        schemes: [productName.toLowerCase()],
+        schemes: [scheme],
       },
     ],
     executableName: productName,
@@ -384,7 +388,7 @@ export default {
     asar: true,
     extendInfo: {
       NSAudioCaptureUsageDescription:
-        'Please allow access in order to capture audio from other apps by AFFiNE.',
+        'Allow Vinco to capture audio from other apps.',
     },
   },
   makers,
@@ -402,9 +406,8 @@ export default {
   ],
   hooks: {
     readPackageJson: async (_, packageJson) => {
-      // we want different package name for canary build
-      // so stable and canary will not share the same app data
-      packageJson.productName = productName;
+      // Electron uses this name to locate existing data before the app starts.
+      packageJson.productName = profileName;
     },
     prePackage: async () => {
       if (!process.env.HOIST_NODE_MODULES) {

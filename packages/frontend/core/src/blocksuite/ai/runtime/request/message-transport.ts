@@ -148,6 +148,36 @@ export function textToText({
   routeTargetId,
   toolsConfig,
 }: TextToTextOptions) {
+  if (client.isLocal) {
+    const local = {
+      async *[Symbol.asyncIterator]() {
+        if (attachments?.length)
+          throw new Error('Local AI file attachments are not supported yet.');
+        if (signal?.aborted) return;
+        if (!retry)
+          await client.createMessage({
+            sessionId,
+            content,
+            params: params as Parameters<
+              CopilotClient['createMessage']
+            >[0]['params'],
+          });
+        yield* client.streamLocal({
+          sessionId,
+          retry,
+          objectStream: endpoint === Endpoint.StreamObject,
+          signal,
+        });
+      },
+    };
+    return stream
+      ? local
+      : (async () => {
+          let result = '';
+          for await (const chunk of local) result += chunk;
+          return result;
+        })();
+  }
   let messageId: string | undefined;
 
   if (stream) {

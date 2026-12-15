@@ -1,3 +1,4 @@
+import AffineResources
 import SwiftUI
 import UIKit
 
@@ -77,10 +78,6 @@ struct NativeSignInPalette {
     isDark ? Color.white.opacity(0.12) : Color.clear
   }
 
-  var logoTint: Color {
-    isDark ? Color.white.opacity(0.94) : Color(red: 0.12, green: 0.12, blue: 0.12)
-  }
-
   var primaryText: Color {
     isDark ? Color(red: 0.95, green: 0.95, blue: 0.96) : Color(red: 0.12, green: 0.12, blue: 0.12)
   }
@@ -110,7 +107,7 @@ struct NativeSignInPalette {
   }
 
   var accent: Color {
-    isDark ? Color(red: 0.43, green: 0.78, blue: 1.0) : Color(red: 0.0, green: 0.43, blue: 1.0)
+    AffineColors.textEmphasis.color
   }
 
   var successText: Color {
@@ -134,7 +131,7 @@ struct NativeSignInPalette {
   }
 
   var hudGradientEnd: Color {
-    isDark ? Color(red: 0.68, green: 0.45, blue: 1.0) : Color(red: 0.62, green: 0.30, blue: 0.96)
+    Color(red: 0.89, green: 0.26, blue: 0.13)
   }
 
   var hudShadow: Color {

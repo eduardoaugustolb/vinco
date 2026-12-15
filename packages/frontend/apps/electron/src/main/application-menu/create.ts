@@ -1,4 +1,4 @@
-import { app, Menu } from 'electron';
+import { Menu } from 'electron';
 
 import { isMacOS } from '../../shared/utils';
 import { logger, revealLogFile } from '../logger';
@@ -22,6 +22,8 @@ import { applicationMenuSubjects } from './subject';
 // Unique id for menuitems
 const MENUITEM_NEW_PAGE = 'affine:new-page';
 
+export const appDisplayName = 'Vinco';
+
 export function createApplicationMenu() {
   const isMac = isMacOS();
 
@@ -33,10 +35,10 @@ export function createApplicationMenu() {
     ...(isMac
       ? [
           {
-            label: app.name,
+            label: appDisplayName,
             submenu: [
               {
-                label: `About ${app.getName()}`,
+                label: `About ${appDisplayName}`,
                 click: async () => {
                   await showMainWindow();
                   applicationMenuSubjects.openInSettingModal$.next({

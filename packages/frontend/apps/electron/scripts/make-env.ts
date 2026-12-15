@@ -17,34 +17,16 @@ const ROOT = path.resolve(__dirname, '..');
 const envBuildType = (process.env.BUILD_TYPE || 'canary').trim().toLowerCase();
 const buildType = ReleaseTypeSchema.parse(envBuildType);
 const stableBuild = buildType === 'stable';
-const productName = !stableBuild ? `AFFiNE-${buildType}` : 'AFFiNE';
-const icoPath = path.join(
-  ROOT,
-  !stableBuild
-    ? `./resources/icons/icon_${buildType}.ico`
-    : './resources/icons/icon.ico'
-);
-
-const iconX64PngPath = path.join(
-  ROOT,
-  `./resources/icons/icon_${buildType}_64x64.png`
-);
-
-const iconX512PngPath = path.join(
-  ROOT,
-  `./resources/icons/icon_${buildType}_512x512.png`
-);
-
-const icnsPath = path.join(
-  ROOT,
-  !stableBuild
-    ? `./resources/icons/icon_${buildType}.icns`
-    : './resources/icons/icon.icns'
-);
-
-const iconPngPath = path.join(ROOT, './resources/icons/icon.png');
-
-const iconUrl = `https://cdn.affine.pro/app-icons/icon_${buildType}.ico`;
+const suffix = stableBuild ? '' : `-${buildType}`;
+const productName = `Vinco${suffix}`;
+// The original name keys the Electron profile, installer IDs and URL scheme.
+const profileName = `AFFiNE${suffix}`;
+const iconDir = path.join(ROOT, 'resources/icons');
+const icoPath = path.join(iconDir, 'icon.ico');
+const icnsPath = path.join(iconDir, 'icon.icns');
+const iconX64PngPath = path.join(iconDir, 'icon_64x64.png');
+const iconX512PngPath = path.join(iconDir, 'icon_512x512.png');
+const iconPngPath = path.join(iconDir, 'icon.png');
 
 log(`buildType=${buildType}, productName=${productName}, icoPath=${icoPath}`);
 
@@ -82,12 +64,12 @@ export {
   buildType,
   icnsPath,
   iconPngPath,
-  iconUrl,
   iconX64PngPath,
   iconX512PngPath,
   icoPath,
   platform,
   productName,
+  profileName,
   REPO_ROOT,
   ROOT,
   stableBuild,

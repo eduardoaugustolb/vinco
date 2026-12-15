@@ -92,11 +92,10 @@ struct NativeSignInView: View {
   private var titleSection: some View {
     VStack(alignment: .leading, spacing: 12) {
       HStack(spacing: 12) {
-        Image("NativeLoginLogo")
+        Image("Splash")
           .resizable()
-          .renderingMode(.template)
           .scaledToFit()
-          .foregroundStyle(palette.logoTint)
+          .accessibilityHidden(true)
           .frame(width: 36, height: 36)
         Text("Sign in")
           .font(.system(size: 24, weight: .bold))
@@ -171,7 +170,7 @@ struct NativeSignInView: View {
       FooterLinkButton(systemName: "globe", title: "Connect to a Self-Hosted Instance", palette: palette) {
         viewModel.openSelfHosted()
       }
-      FooterLinkButton(systemName: "person.crop.square", title: "Start AFFiNE without an account", palette: palette) {
+      FooterLinkButton(systemName: "person.crop.square", title: "Start Vinco without an account", palette: palette) {
         viewModel.close()
       }
     }

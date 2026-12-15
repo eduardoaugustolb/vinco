@@ -11,6 +11,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import type { ImperativePanelHandle } from 'react-resizable-panels';
 import { useLocation } from 'react-router-dom';
 
+import mark from '../../../brand/mark.svg';
 import { Button } from '../components/ui/button';
 import {
   Sheet,
@@ -20,7 +21,6 @@ import {
   SheetTitle,
   SheetTrigger,
 } from '../components/ui/sheet';
-import { Logo } from './accounts/components/logo';
 import { useMediaQuery } from './common';
 import { Nav } from './nav/nav';
 import {
@@ -206,7 +206,7 @@ export const LeftPanel = ({
           </Button>
         </SheetTrigger>
         <SheetHeader className="hidden">
-          <SheetTitle>AFFiNE</SheetTitle>
+          <SheetTitle>Vinco</SheetTitle>
           <SheetDescription>
             Admin panel for managing accounts, AI, config, and settings
           </SheetDescription>
@@ -222,8 +222,8 @@ export const LeftPanel = ({
                 'flex h-14 items-center gap-2 border-b border-border px-4 text-base font-semibold text-sidebar-foreground'
               )}
             >
-              <Logo />
-              AFFiNE
+              <img src={mark} alt="" width={24} height={24} />
+              Vinco
             </div>
             <Separator />
             <Nav />
@@ -263,9 +263,14 @@ export const LeftPanel = ({
               isCollapsed && 'justify-center px-2 mr-0'
             )}
           >
-            <Logo />
+            <img
+              src={mark}
+              alt={isCollapsed ? 'Vinco' : ''}
+              width={24}
+              height={24}
+            />
           </span>
-          {!isCollapsed && 'AFFiNE'}
+          {!isCollapsed && 'Vinco'}
         </div>
         <Nav isCollapsed={isCollapsed} />
       </div>

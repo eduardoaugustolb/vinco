@@ -1,6 +1,6 @@
 import { app, createApp, e2e, Mockers } from '../test';
 
-e2e('should render doc share page with apple-itunes-app meta tag', async t => {
+e2e('shared docs use Vinco branding', async t => {
   const owner = await app.signup();
   const workspace = await app.create(Mockers.Workspace, {
     owner,
@@ -22,10 +22,12 @@ e2e('should render doc share page with apple-itunes-app meta tag', async t => {
     .expect(200)
     .expect('Content-Type', 'text/html; charset=utf-8');
 
+  t.regex(res.text, /<title>[^<]*Vinco<\/title>/);
   t.regex(
     res.text,
-    /<meta name="apple-itunes-app" content="app-id=6736937980" \/>/
+    /property="og:image" content="https?:\/\/[^"]+\/imgs\/vinco\.png"/
   );
+  t.notRegex(res.text, /apple-itunes-app|@AffineOfficial/);
 });
 
 e2e.serial(
@@ -58,10 +60,7 @@ e2e.serial(
         .expect(200)
         .expect('Content-Type', 'text/html; charset=utf-8');
 
-      t.notRegex(
-        res.text,
-        /<meta name="apple-itunes-app" content="app-id=6736937980" \/>/
-      );
+      t.notRegex(res.text, /apple-itunes-app/);
     } finally {
       // @ts-expect-error restore mutable test env singleton
       globalThis.env.DEPLOYMENT_TYPE = previousDeploymentType;

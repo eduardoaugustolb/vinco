@@ -12,8 +12,12 @@ import {
   showMainWindow,
 } from './windows-manager';
 
-let protocol = buildType === 'stable' ? 'affine' : `affine-${buildType}`;
-if (isDev) {
+let protocol = BUILD_CONFIG.isElectron
+  ? 'affine-local'
+  : buildType === 'stable'
+    ? 'affine'
+    : `affine-${buildType}`;
+if (isDev && !BUILD_CONFIG.isElectron) {
   protocol = 'affine-dev';
 }
 
