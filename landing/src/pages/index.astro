@@ -1,0 +1,195 @@
+---
+import { Image } from 'astro:assets';
+import '@fontsource-variable/dm-sans/wght.css';
+import '@fontsource-variable/fraunces/wght.css';
+import '../site.css';
+import caminhada from '../assets/caminhada.png';
+
+const repo = 'https://github.com/eduardoaugustolb/vinco';
+const docs = `${repo}/blob/main/docs/pt-BR`;
+const download = import.meta.env.VINCO_DOWNLOAD_URL;
+const modes = [
+  { id: 'notas', name: 'Notas', description: 'Escreva rascunhos e organize documentos com blocos de texto, imagens e listas.' },
+  { id: 'quadros', name: 'Quadros brancos', description: 'Espalhe ideias pela tela livre, desenhe e conecte os pontos.' },
+  { id: 'dados', name: 'Bancos de dados', description: 'Organize informações em tabelas com propriedades e acompanhe o andamento de cada tarefa.' },
+];
+const title = 'Vinco — Um lugar para suas ideias';
+const description = 'Escreva notas, conecte ideias em quadros brancos e organize bancos de dados no mesmo espaço. Vinco para Linux.';
+---
+<!doctype html>
+<html lang="pt-BR" id="inicio">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#fffaf0" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    {Astro.site && (
+      <>
+        <link rel="canonical" href={Astro.site} />
+        <meta property="og:url" content={Astro.site} />
+        <meta property="og:image" content={new URL('/compartilhar.jpg', Astro.site)} />
+        <meta property="og:image:alt" content="Marca do Vinco em papel, com uma ilustração de folhas dobradas." />
+      </>
+    )}
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title}</title>
+  </head>
+  <body>
+    <a class="skip" href="#conteudo">Pular para o conteúdo</a>
+    <header class="site-header wrap">
+      <a class="brand" href="#inicio"><img src="/vinco.svg" width="340" height="100" alt="Vinco" /></a>
+      <nav aria-label="Navegação principal">
+        <a href="#recursos">Como funciona</a>
+        <a href="#duvidas">Dúvidas</a>
+      </nav>
+      <a class="button button-small" href="#baixar">Baixar <span aria-hidden="true">↓</span></a>
+    </header>
+
+    <main id="conteudo" tabindex="-1">
+      <section class="hero" aria-labelledby="abertura">
+        <div class="hero-motion">
+          <div class="hero-copy">
+            <div class="headline">
+              <h1 id="abertura">
+                <span class="line-mask"><span class="hero-line">Um lugar para</span></span>
+                <span class="line-mask"><span class="hero-line">suas ideias.</span></span>
+              </h1>
+              <span class="sticker sticker-left" aria-hidden="true">Rabisque.</span>
+              <span class="sticker sticker-right" aria-hidden="true">Conecte.</span>
+            </div>
+            <p>Escreva notas, conecte ideias em quadros brancos e organize bancos de dados no mesmo espaço.</p>
+            <a class="button button-dark" href="#baixar">Baixar para Linux <span aria-hidden="true">↓</span></a>
+          </div>
+          <svg class="doodle doodle-left" viewBox="0 0 220 270" fill="none" aria-hidden="true">
+            <path pathLength="1" d="M-14 28C45 3 141 30 141 88c0 47-59 60-61 18-2-43 79-36 108 13 28 48-10 98-75 128" />
+          </svg>
+          <svg class="doodle doodle-right" viewBox="0 0 220 270" fill="none" aria-hidden="true">
+            <path pathLength="1" d="M234 14c-76 5-166 20-168 75-2 43 69 59 73 15 4-44-71-42-102-4-40 49-14 104 55 137" />
+          </svg>
+          <div class="hero-art">
+            <Image src={caminhada} alt="" widths={[480, 768, 1080, 1440, 1920]} sizes="(max-width: 640px) 100vw, (max-width: 1180px) 92vw, 1080px" priority format="webp" />
+            <video id="caminhada" data-src="/caminhada.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+          </div>
+        </div>
+        <div class="hero-controls wrap">
+          <a class="explore" href="#recursos">Conheça o Vinco <span aria-hidden="true">↓</span></a>
+          <button type="button" class="motion-toggle" aria-controls="caminhada" hidden>Reproduzir animação</button>
+        </div>
+      </section>
+
+      <section id="recursos" class="product" aria-labelledby="recursos-titulo">
+        <div class="wrap">
+          <div class="product-intro">
+            <h2 id="recursos-titulo">Da primeira linha<br /> ao plano inteiro.</h2>
+            <p>Use uma página para escrever, a tela livre para pensar com imagens e uma tabela para acompanhar o que precisa acontecer.</p>
+          </div>
+          <fieldset class="showcase">
+            <legend class="sr-only">Explore as três formas de usar o Vinco</legend>
+            {modes.map((mode, i) => (
+              <input class="sr-only" type="radio" name="modo" id={mode.id} checked={i === 0} />
+            ))}
+            <div class="mode-switch">
+              {modes.map(mode => <label for={mode.id}>{mode.name}</label>)}
+            </div>
+            <div class="mockup">
+              <div class="mockup-bar" aria-hidden="true">
+                <img src="/favicon.svg" alt="" width="24" height="24" />
+                <span>Projeto de exemplo</span>
+                <span class="window-dots">•••</span>
+              </div>
+              <div class="mockup-layout">
+                <aside class="mockup-sidebar" aria-hidden="true">
+                  <strong>Caderno de projetos</strong>
+                  <span>⌂ &nbsp; Início</span>
+                  <span>◇ &nbsp; Todas as páginas</span>
+                  <span class="mockup-selected">▤ &nbsp; Feira de bairro</span>
+                </aside>
+                <div class="mockup-content">
+                  <div class="mode-panel panel-notas">
+                    <span class="page-type">Página</span>
+                    <h3>Feira de bairro</h3>
+                    <p>Uma manhã para reunir quem faz, vende e cria no bairro.</p>
+                    <h4>O que precisamos preparar</h4>
+                    <ul class="checklist">
+                      <li><span aria-hidden="true">✓</span> Visitar a praça</li>
+                      <li><span aria-hidden="true"></span> Convidar os expositores</li>
+                      <li><span aria-hidden="true"></span> Esboçar o mapa da feira</li>
+                    </ul>
+                  </div>
+                  <div class="mode-panel panel-quadros">
+                    <span class="page-type">Tela livre</span>
+                    <div class="board">
+                      <div class="note note-a">Divulgação<small>Cartazes no comércio</small></div>
+                      <div class="note note-b">Feira de bairro<small>Praça central</small></div>
+                      <div class="note note-c">Expositores<small>Comida, arte e plantas</small></div>
+                    </div>
+                  </div>
+                  <div class="mode-panel panel-dados">
+                    <span class="page-type">Banco de dados</span>
+                    <h3>Produção da feira</h3>
+                    <table>
+                      <thead><tr><th scope="col">Tarefa</th><th scope="col">Status</th></tr></thead>
+                      <tbody>
+                        <tr><td>Visitar a praça</td><td><span class="status done">Feito</span></td></tr>
+                        <tr><td>Convidar expositores</td><td><span class="status doing">Em andamento</span></td></tr>
+                        <tr><td>Esboçar o mapa</td><td><span class="status">A fazer</span></td></tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <div class="mode-captions">
+              {modes.map(mode => <p class={`caption caption-${mode.id}`}>{mode.description}</p>)}
+            </div>
+          </fieldset>
+        </div>
+      </section>
+
+      <section id="baixar" class="download" aria-labelledby="baixar-titulo">
+        <div class="wrap">
+          <div class="download-grid">
+            <div>
+              <h2 id="baixar-titulo"><span class="line-mask"><span class="download-line">Abra seu</span></span>
+                <span class="line-mask"><span class="download-line">caderno.</span></span></h2>
+              <p>Vinco para Linux x64 em formato AppImage.</p>
+              <a class="button button-dark" href={download || `${repo}/releases`}>
+                {download ? 'Baixar AppImage' : 'Ver versões para Linux'}
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+            <div id="duvidas" class="faq">
+              <h3>Dúvidas frequentes</h3>
+              <details>
+                <summary>Como abro o AppImage?</summary>
+                <p>Dê permissão de execução ao arquivo e abra com dois cliques. Pelo terminal, execute <code>chmod +x Vinco-linux-x64.AppImage</code> e depois <code>./Vinco-linux-x64.AppImage</code>.</p>
+              </details>
+              <details>
+                <summary>Preciso criar uma conta?</summary>
+                <p>Para usar um espaço de trabalho local no desktop, basta abrir o app e criar seu espaço.</p>
+              </details>
+              <details>
+                <summary>O Vinco tem inteligência artificial?</summary>
+                <p>A IA no desktop é opcional. Você pode configurar um provedor nas integrações do espaço de trabalho. <a href={`${docs}/local-ai.md`}>Veja o guia de configuração</a>.</p>
+              </details>
+            </div>
+          </div>
+          <footer class="footer">
+            <a class="brand" href="#inicio"><img src="/vinco.svg" width="340" height="100" alt="Vinco — voltar ao início" /></a>
+            <p>Projeto independente baseado no AFFiNE.</p>
+            <nav aria-label="Links do projeto">
+              <a href={`${docs}/README.md`}>Documentação</a>
+              <a href={repo}>GitHub <span aria-hidden="true">↗</span></a>
+            </nav>
+          </footer>
+        </div>
+      </section>
+    </main>
+    <script src="../motion.ts"></script>
+  </body>
+</html>
