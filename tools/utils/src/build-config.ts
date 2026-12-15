@@ -43,9 +43,11 @@ export function getBuildConfig(
         appVersion: pkg.version,
         // editorVersion: pkg.dependencies['@blocksuite/affine'],
         editorVersion: pkg.version,
-        githubUrl: 'https://github.com/toeverything/AFFiNE',
-        changelogUrl: 'https://affine.pro/what-is-new',
-        downloadUrl: process.env.VINCO_DOWNLOAD_URL ?? '',
+        githubUrl: 'https://github.com/eduardoaugustolb/vinco',
+        changelogUrl: 'https://github.com/eduardoaugustolb/vinco/releases',
+        downloadUrl:
+          process.env.VINCO_DOWNLOAD_URL ??
+          'https://github.com/eduardoaugustolb/vinco/releases',
         storeUrl:
           (distribution === 'ios'
             ? process.env.VINCO_APP_STORE_URL
@@ -64,14 +66,12 @@ export function getBuildConfig(
       return {
         ...this.stable,
         appBuildType: 'beta' as const,
-        changelogUrl: 'https://github.com/toeverything/AFFiNE/releases',
       };
     },
     get internal() {
       return {
         ...this.stable,
         appBuildType: 'internal' as const,
-        changelogUrl: 'https://github.com/toeverything/AFFiNE/releases',
       };
     },
     // canary will be aggressive and enable all features
@@ -79,7 +79,6 @@ export function getBuildConfig(
       return {
         ...this.stable,
         appBuildType: 'canary' as const,
-        changelogUrl: 'https://github.com/toeverything/AFFiNE/releases',
       };
     },
   };

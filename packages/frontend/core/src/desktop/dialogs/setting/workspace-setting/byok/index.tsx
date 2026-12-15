@@ -21,6 +21,7 @@ import { CoveragePanel } from './coverage';
 import { logByokError } from './errors';
 import * as styles from './index.css';
 import { KeyList } from './key-list';
+import { LocalAISettings } from './local-ai-settings';
 import {
   clearLocalKeys,
   deleteLocalKey,
@@ -33,7 +34,6 @@ import { probeChecks } from './model-utils';
 import type { ByokKey, ByokSettings, ByokUsagePoint, GqlFn } from './types';
 import { ByokStorage } from './types';
 import { UsagePanel } from './usage';
-import { LocalAISettings } from './local-ai-settings';
 
 export const WorkspaceByokSetting = () =>
   BUILD_CONFIG.isElectron ? <LocalAISettings /> : <CloudWorkspaceByokSetting />;

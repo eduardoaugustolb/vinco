@@ -19,7 +19,7 @@ const links = [
     label: 'Source code on GitHub',
   },
   {
-    href: BUILD_CONFIG.githubUrl,
+    href: `${BUILD_CONFIG.githubUrl}/issues/new/choose`,
     icon: <MailWarningIcon size={20} />,
     label: 'Report an issue',
   },
@@ -43,7 +43,7 @@ export function AboutAFFiNE() {
       </div>
       <div className="overflow-y-auto space-y-[10px]">
         <h2 className="text-sm text-muted-foreground">
-          Resources for AFFiNE, the project Vinco is based on
+          Vinco resources and upstream AFFiNE services
         </h2>
         <div className="flex flex-col rounded-md border">
           {links.map(({ href, icon, label }, index) => (

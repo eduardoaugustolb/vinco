@@ -97,6 +97,8 @@ export function handleError(src: any) {
 export class CopilotClient {
   readonly isLocal: boolean = false;
 
+  // Keep the error deferred until the caller iterates the stream.
+  // oxlint-disable-next-line eslint/require-yield
   async *streamLocal(_options: {
     sessionId: string;
     retry?: boolean;

@@ -1,18 +1,18 @@
-# Identidade do Vinco
+# Vinco brand
 
-Vinco é um espaço para escrever, desenhar e conectar ideias. O símbolo usa duas formas de papel que desenham um V. A diagonal reaparece nas dobras das ilustrações de entrada.
+English · [Português (Brasil)](pt-BR/vinco.md)
 
-| Elemento | Aplicação |
+The name comes from the Portuguese word for a crease. Two paper shapes form the V, and their diagonal appears again in the folded-paper illustrations.
+
+| Element | Usage |
 | --- | --- |
-| Vermelho-alaranjado `#E44321` | Símbolo, ícones e detalhes nas ilustrações |
-| Papel `#FFFAF0` e tinta `#211F1B` | Materiais de marca e telas de apresentação |
-| `#BE3519` e `#FF8265` | Controles e links com contraste para os temas claro e escuro |
-| Letras serifadas | Logotipo e títulos de apresentação. A interface mantém a tipografia do editor. |
+| Orange-red `#E44321` | Symbol, icons, and illustration accents |
+| Paper `#FFFAF0` and ink `#211F1B` | Brand materials and introductory screens |
+| `#BE3519` and `#FF8265` | Controls and links in light and dark themes |
+| Serif lettering | Wordmark and introductory headings |
 
-Os originais ficam em [packages/frontend/brand](../packages/frontend/brand). Use o símbolo sozinho em ícones e o logotipo completo quando houver espaço. As telas de abertura usam ilustrações de papel e mantêm as transições existentes.
+The source artwork is in [packages/frontend/brand](../packages/frontend/brand). Use the symbol alone at icon sizes and the full wordmark where space permits.
 
-## Distribuição
+## Distribution
 
-Os botões de download e de avaliação aparecem quando o build recebe `VINCO_DOWNLOAD_URL`, `VINCO_APP_STORE_URL` ou `VINCO_PLAY_STORE_URL` para a plataforma correspondente.
-
-O Vinco preserva identificadores de instalação, arquivos `.affine` e protocolos existentes. No desktop local, o perfil continua sendo `AFFiNE-Local`. Os serviços oficiais conservam o nome AFFiNE.
+Set `VINCO_DOWNLOAD_URL`, `VINCO_APP_STORE_URL`, or `VINCO_PLAY_STORE_URL` at build time to enable the corresponding buttons. Vinco preserves existing installation identifiers, `.affine` files, and URL schemes. Official AFFiNE services retain their names.

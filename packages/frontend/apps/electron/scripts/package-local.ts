@@ -88,7 +88,12 @@ export async function packageLocalAppImage() {
         extraResource: [
           './resources/app-update.yml',
           './resources/affine.metainfo.xml',
-        ].map(file => path.join(desktopDir, file)),
+        ]
+          .map(file => path.join(desktopDir, file))
+          .concat(
+            path.join(repoDir, 'LICENSE'),
+            path.join(repoDir, 'LICENSE-MIT')
+          ),
       },
       makers: [
         new MakerAppImage(

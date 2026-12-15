@@ -1,12 +1,14 @@
-# Contribuir com o Vinco
+# Contributing to Vinco
 
-Crie um branch a partir de `main` e abra um pull request. Use Bun para instalar e executar as ferramentas.
+English · [Português (Brasil)](pt-BR/CONTRIBUTING.md)
+
+Branch from `main` and open a pull request. Install dependencies and enable the local commit hook once per clone.
 
 ```sh
 bun install --frozen-lockfile --ignore-scripts
 git config core.hooksPath .husky
 ```
 
-O hook verifica os arquivos preparados antes do commit. O GitHub repete os gates em pushes e pull requests, executa os testes locais e compila o AppImage. Um push bem-sucedido em `main` publica uma GitHub Release com o instalador e seu SHA-256. A tag usa a versão do app e o SHA do commit.
+The commit hook checks staged diffs. GitHub Actions checks pushes and pull requests, runs the desktop tests, and builds the Linux installer. A successful push to `main` publishes a GitHub release with the installer and checksum. Tags include the app version and commit SHA.
 
-O [AFFiNE](https://github.com/toeverything/AFFiNE) é o projeto original. Para contribuir diretamente com ele, siga as instruções do repositório de origem.
+For contributions to [AFFiNE](https://github.com/toeverything/AFFiNE), follow the upstream repository's contribution guide.

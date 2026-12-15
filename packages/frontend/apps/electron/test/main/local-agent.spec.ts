@@ -135,8 +135,8 @@ describe('local desktop agent', () => {
     await agent.message({ sessionId: id, content: 'Hello' });
     const job = await agent.start(1, id);
     expect(() => agent.poll(2, job)).toThrow('Local stream not found');
-    expect(agent.start(1, id)).rejects.toThrow('already generating');
-    expect(
+    await expect(agent.start(1, id)).rejects.toThrow('already generating');
+    await expect(
       agent.message({ sessionId: id, content: 'overlap' })
     ).rejects.toThrow('already generating');
     release();

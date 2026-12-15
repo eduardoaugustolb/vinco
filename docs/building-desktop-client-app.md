@@ -1,12 +1,14 @@
-# Compilar o Vinco para Linux
+# Build Vinco for Linux
 
-O build do AppImage requer Bun 1.4.2, Rust conforme `rust-toolchain.toml`, compilador C/C++, CMake, Make e `mksquashfs` com Zstandard.
+English · [Português (Brasil)](pt-BR/building-desktop-client-app.md)
+
+Install Bun 1.4.2, the Rust toolchain in `rust-toolchain.toml`, a C/C++ compiler, CMake, Make, pkg-config, and `mksquashfs` with Zstandard support.
 
 ```sh
 bun install --frozen-lockfile --ignore-scripts
 bun run --cwd packages/frontend/apps/electron make:local
 ```
 
-O AppImage sai em `packages/frontend/apps/electron/out/local-ai/make/AppImage/x64/`. O aplicativo usa o perfil `AFFiNE-Local` e o protocolo `affine-local` para conservar os dados das instalações anteriores do Vinco. A versão original do AFFiNE usa outro perfil.
+The AppImage is written to `packages/frontend/apps/electron/out/local-ai/make/AppImage/x64/`. Vinco uses the existing `AFFiNE-Local` profile and `affine-local` URL scheme. The original AFFiNE app has its own profile.
 
-O workflow de publicação compila e publica o AppImage Linux x64. As configurações herdadas das outras plataformas permanecem no código.
+The release workflow publishes the Linux x64 AppImage and a SHA-256 checksum.

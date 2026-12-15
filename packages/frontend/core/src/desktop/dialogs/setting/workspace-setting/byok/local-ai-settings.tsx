@@ -138,7 +138,7 @@ export const LocalAISettings = () => {
                   <Button
                     disabled={busy}
                     onClick={() =>
-                      void run(() => apis!.localAI.connectOpenCode())
+                      void run(async () => apis?.localAI.connectOpenCode())
                     }
                   >
                     Usar OpenCode

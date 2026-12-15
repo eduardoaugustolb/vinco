@@ -226,7 +226,11 @@
     "@graphql-tools/utils@npm:12.0.0": "^12.0.3",
     "@magic-works/i18n-codegen": "0.6.1",
     "@atlaskit/pragmatic-drag-and-drop": "1.4.0",
-    "yjs": "13.6.21"
+    "yjs": "13.6.21",
+    "@atlaskit/pragmatic-drag-and-drop-auto-scroll": "3.0.0",
+    "@vanilla-extract/css": "1.21.2",
+    "@vanilla-extract/integration": "8.0.10",
+    "@vanilla-extract/webpack-plugin": "2.3.25"
   },
   "patchedDependencies": {
     "@magic-works/i18n-codegen@0.6.1": ".yarn/patches/@magic-works-i18n-codegen-virtual-25e53a17d6.patch",

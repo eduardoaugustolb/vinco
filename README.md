@@ -1,21 +1,40 @@
+<img src="packages/frontend/core/public/imgs/vinco.png" alt="Vinco" width="720">
+
+English · [Português (Brasil)](README.pt-BR.md)
+
 # Vinco
 
-![Identidade visual do Vinco](packages/frontend/core/public/imgs/vinco.png)
+Vinco is a workspace for notes, whiteboards, and databases. Write a document, switch to a freeform canvas, and organize related work in the same workspace.
 
-Vinco é um espaço de trabalho para escrever, desenhar e conectar ideias. Reúne documentos, quadros brancos e bancos de dados. A edição desktop oferece uma integração de IA a partir do aplicativo, usando o provedor configurado pela pessoa usuária.
+[**Download Vinco for Linux**](https://github.com/eduardoaugustolb/vinco/releases) · [Documentation](docs/README.md) · [Report an issue](https://github.com/eduardoaugustolb/vinco/issues)
 
-## Instalação e desenvolvimento
+## Getting started
 
-O AppImage Linux x64 fica nas [Releases do Vinco](https://github.com/eduardoaugustolb/vinco/releases). Dê permissão de execução ao arquivo para abrir o aplicativo.
+1. Download `Vinco-linux-x64.AppImage` from [Releases](https://github.com/eduardoaugustolb/vinco/releases).
+2. Make the file executable, then open it.
 
-- [Como compilar a versão web](docs/BUILDING.md)
-- [Como compilar o AppImage](docs/building-desktop-client-app.md)
-- [IA e armazenamento no desktop](docs/local-ai.md)
-- [Identidade visual e distribuição](docs/vinco.md)
-- [Contribuições e CI](docs/CONTRIBUTING.md)
+   ```sh
+   chmod +x Vinco-linux-x64.AppImage
+   ./Vinco-linux-x64.AppImage
+   ```
 
-## Créditos
+3. Create a local workspace, then open a page or switch to the Edgeless canvas.
 
-Vinco é um fork independente do [AFFiNE](https://github.com/toeverything/AFFiNE). O editor BlockSuite e grande parte do código original foram desenvolvidos pela TOEVERYTHING PTE. LTD. e pela comunidade do AFFiNE. Consulte o [projeto original](https://github.com/toeverything/AFFiNE/graphs/contributors) para ver seus contribuidores.
+Desktop AI is optional. Configure a provider in **Workspace settings → Integrations**. See [Desktop AI](docs/local-ai.md) for provider requirements and how the app stores conversations.
 
-Os avisos de copyright e os termos das respectivas partes do código estão em [LICENSE](LICENSE), [LICENSE-MIT](LICENSE-MIT) e [packages/backend/server/LICENSE](packages/backend/server/LICENSE).
+## Build from source
+
+```sh
+git clone https://github.com/eduardoaugustolb/vinco.git
+cd vinco
+bun install --frozen-lockfile --ignore-scripts
+bun run --cwd packages/frontend/apps/electron make:local
+```
+
+See the guides for [desktop prerequisites](docs/building-desktop-client-app.md), [web builds](docs/BUILDING.md), and [contributing and CI](docs/CONTRIBUTING.md).
+
+## Credits and licenses
+
+Vinco is an independent fork of [AFFiNE](https://github.com/toeverything/AFFiNE). The core editor, BlockSuite, and much of the application come from TOEVERYTHING PTE. LTD. and the [AFFiNE contributors](https://github.com/toeverything/AFFiNE/graphs/contributors).
+
+See [LICENSE](LICENSE), [LICENSE-MIT](LICENSE-MIT), and the [server license](packages/backend/server/LICENSE) for the applicable terms and copyright notices.

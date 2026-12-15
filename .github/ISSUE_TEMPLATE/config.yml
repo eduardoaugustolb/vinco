@@ -1,8 +1,8 @@
 blank_issues_enabled: true
 contact_links:
-  - name: Something else?
+  - name: Vinco documentation
+    url: https://github.com/eduardoaugustolb/vinco/tree/main/docs
+    about: Build Vinco, configure desktop AI, or find installation instructions.
+  - name: Upstream AFFiNE discussions
     url: https://github.com/toeverything/AFFiNE/discussions
-    about: Feel free to ask and answer questions over in GitHub Discussions
-  - name: AFFiNE Community Support (Discord)
-    url: https://affine.pro/redirect/discord
-    about: AFFiNE Community - a place to ask, learn and engage with others
+    about: Ask questions about upstream AFFiNE and its hosted services.
