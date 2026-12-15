@@ -1,12 +1,20 @@
-<img src="packages/frontend/core/public/imgs/vinco.png" alt="Vinco" width="720">
+<p align="center">
+  <img src="docs/assets/vinco-cover.png" alt="Vinco" width="960">
+</p>
 
-English · [Português (Brasil)](README.pt-BR.md)
+<h1 align="center">Vinco</h1>
 
-# Vinco
+<p align="center">Notes, whiteboards, and databases in one workspace.</p>
 
-Vinco is a workspace for notes, whiteboards, and databases. Write a document, switch to a freeform canvas, and organize related work in the same workspace.
+<p align="center">
+  <a href="https://github.com/eduardoaugustolb/vinco/releases"><strong>Download for Linux</strong></a> &nbsp;·&nbsp; <a href="docs/README.md">Documentation</a> &nbsp;·&nbsp; <a href="https://github.com/eduardoaugustolb/vinco/issues">Report an issue</a> &nbsp;·&nbsp; <a href="README.pt-BR.md">Português (Brasil)</a>
+</p>
 
-[**Download Vinco for Linux**](https://github.com/eduardoaugustolb/vinco/releases) · [Documentation](docs/README.md) · [Report an issue](https://github.com/eduardoaugustolb/vinco/issues)
+---
+
+| Write | Explore | Organize |
+| :--- | :--- | :--- |
+| Build pages from text, images, and blocks. | Spread ideas across the Edgeless canvas and connect them. | Keep structured information in tables and databases. |
 
 ## Getting started
 

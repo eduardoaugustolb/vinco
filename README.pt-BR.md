@@ -1,12 +1,20 @@
-<img src="packages/frontend/core/public/imgs/vinco.png" alt="Vinco" width="720">
+<p align="center">
+  <img src="docs/assets/vinco-cover.png" alt="Vinco" width="960">
+</p>
 
-[English](README.md) · Português (Brasil)
+<h1 align="center">Vinco</h1>
 
-# Vinco
+<p align="center">Notas, quadros brancos e bancos de dados no mesmo espaço.</p>
 
-Vinco é um espaço de trabalho para notas, quadros brancos e bancos de dados. Escreva um documento, mude para uma tela livre e organize o trabalho relacionado no mesmo espaço.
+<p align="center">
+  <a href="https://github.com/eduardoaugustolb/vinco/releases"><strong>Baixar para Linux</strong></a> &nbsp;·&nbsp; <a href="docs/pt-BR/README.md">Documentação</a> &nbsp;·&nbsp; <a href="https://github.com/eduardoaugustolb/vinco/issues">Relatar problema</a> &nbsp;·&nbsp; <a href="README.md">English</a>
+</p>
 
-[**Baixar o Vinco para Linux**](https://github.com/eduardoaugustolb/vinco/releases) · [Documentação](docs/pt-BR/README.md) · [Relatar um problema](https://github.com/eduardoaugustolb/vinco/issues)
+---
+
+| Escreva | Explore | Organize |
+| :--- | :--- | :--- |
+| Crie páginas com texto, imagens e blocos. | Espalhe ideias pela tela livre e conecte os pontos. | Agrupe informações em tabelas e bancos de dados. |
 
 ## Primeiros passos
 
